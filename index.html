@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=267cff5a">
+<script src="assets/js/site.js?v=c66373a3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,20 +46,24 @@
   <section class="section" id="about">
     <div class="wrap">
       <div class="about">
-        <figure class="portrait"><span aria-hidden="true">RC</span><img src="assets/img/photo.png" alt="Portrait of Ram Chevva" width="2048" height="2048" loading="lazy" decoding="async"></figure>
-        <h2>About me</h2>
-        <p>I'm Ram Linga Reddy Chevva, and most people call me Ram. I'm a second-year PhD student in computer science at the University of South Carolina, advised by Jianjun Hu.</p>
-        <p>I work on inverse design: starting from a property we want and finding materials that have it. I don't build models from scratch. I take existing generative models, property predictors and machine-learned potentials, adapt and retrain them for the property, and check what they find with physics simulations.</p>
-        <p>Right now that means:</p>
-        <ul class="doing">
-          <li>Steering a crystal generator toward materials that conduct heat well, using reinforcement learning</li>
-          <li>Crystal structure prediction, where I'm trying to get the right structure ranked first, not just somewhere in the top 20</li>
-          <li>Setting up the DFT pipeline that tells us whether a candidate would make a good permanent magnet</li>
-          <li>Learning to run DFT for thermal conductivity, so I can check candidates myself</li>
-        </ul>
-        <p>Next, I'd like to take the same approach to superconductors.</p>
-        <p>Before the PhD I earned an MS in computer science at USC, and worked as a Java developer and then a network engineer. I'm looking for an internship for summer 2027.</p>
-        <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+        <div class="who">
+          <figure class="portrait"><span aria-hidden="true">RC</span><img src="assets/img/photo.png" alt="Portrait of Ram Chevva" width="2048" height="2048" loading="lazy" decoding="async"></figure>
+          <h2>About me</h2>
+          <p>I'm Ram Linga Reddy Chevva, and most people call me Ram. I'm a second-year PhD student in computer science at the University of South Carolina, advised by Jianjun Hu.</p>
+          <p>I work on inverse design: starting from a property we want and finding materials that have it. I don't build models from scratch. I take existing generative models, property predictors and machine-learned potentials, adapt and retrain them for the property, and check what they find with physics simulations.</p>
+          <p>Before the PhD I earned an MS in computer science at USC, and worked as a Java developer and then a network engineer. I'm looking for an internship for summer 2027.</p>
+          <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+        </div>
+        <div class="now">
+          <h3>What I'm doing now</h3>
+          <ul>
+            <li class="tone-violet"><a href="research.html#generate">Steering a crystal generator toward materials that conduct heat well, using reinforcement learning</a></li>
+            <li class="tone-teal"><a href="research.html#structure">Crystal structure prediction, where I'm trying to get the right structure ranked first, not just somewhere in the top 20</a></li>
+            <li class="tone-crimson"><a href="research.html#magnets">Setting up the DFT pipeline that tells us whether a candidate would make a good permanent magnet</a></li>
+            <li class="tone-orange"><a href="research.html#force-constants">Learning to run DFT for thermal conductivity, so I can check candidates myself</a></li>
+          </ul>
+          <p>Next, I'd like to take the same approach to <a href="research.html#superconductors">superconductors</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -122,7 +126,7 @@
   </div>
 </footer>
 
-<script type="module" src="assets/js/crystal.js"></script>
-<script type="module" src="assets/js/chain.js"></script>
+<script type="module" src="assets/js/crystal.js?v=60eae321"></script>
+<script type="module" src="assets/js/chain.js?v=6051b7a5"></script>
 </body>
 </html>
