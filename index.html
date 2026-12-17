@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ramm Chevva</title>
-<meta name="claude:search" content="Personal website of a PhD student in computational materials science. The home page opens on a live 3D crystal that visitors tap to heat and drag to turn, followed by a hands-on model of atomic vibrations and four colored tiles for his research areas. Also called a portfolio or academic homepage.">
-<meta name="description" content="PhD student at the University of South Carolina using machine learning and simulation to find crystals that carry heat well.">
+<title>Ram Chevva</title>
+<meta name="claude:search" content="Personal website of a PhD student in computational materials science. It opens on a live 3D crystal on a deep garnet background that visitors tap to heat and drag to turn, followed by a short biography with a portrait, a hands-on model of atomic vibrations and six colored tiles for research projects. Also called a portfolio or academic homepage.">
+<meta name="description" content="PhD student at the University of South Carolina using machine learning and density functional theory to discover new materials.">
+<meta name="author" content="Ram Linga Reddy Chevva">
 <meta name="theme-color" content="#5c0613">
-<meta property="og:title" content="Ramm Chevva">
-<meta property="og:description" content="PhD student at the University of South Carolina using machine learning and simulation to find crystals that carry heat well.">
+<meta property="og:title" content="Ram Chevva">
+<meta property="og:description" content="PhD student at the University of South Carolina using machine learning and density functional theory to discover new materials.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,10 +26,10 @@
   <div class="wrap"><nav class="top" aria-label="Main"><ul><li><a href="research.html">Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav></div>
   <div class="wrap hero-grid">
     <div class="say">
-      <h1>Ramm Chevva</h1>
-      <p>I use machine learning and quantum-mechanical simulation to find crystals that carry heat well.</p>
+      <h1>Ram Linga Reddy Chevva</h1>
+      <p>I use machine learning and quantum-mechanical simulation to discover new materials.</p>
       <p class="where">PhD student in computer science at the University of South Carolina, in Jianjun Hu's lab. I'm looking for an internship for summer 2027.</p>
-      <div class="acts"><a class="btn hot" href="research.html">See my research</a><ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul></div>
+      <div class="acts"><a class="btn hot" href="research.html">See my research</a><ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul></div>
     </div>
     <div class="stage"></div>
     <div class="dial">
@@ -42,12 +43,33 @@
 </header>
 
 <main id="main">
-  <section class="section">
+  <section class="section" id="about">
+    <div class="wrap about">
+      <figure class="portrait"><span aria-hidden="true">RC</span><img src="assets/img/photo.png" alt="Portrait of Ram Chevva" width="2048" height="2048" loading="lazy" decoding="async"></figure>
+      <div class="lede">
+        <h2>About me</h2>
+        <p>I'm Ram Linga Reddy Chevva, and most people call me Ram. I'm a second-year PhD student in computer science at the University of South Carolina, advised by Jianjun Hu.</p>
+        <p>I work on inverse design: starting from a property we want and finding materials that have it. I don't build models from scratch. I take existing generative models, property predictors and machine-learned potentials, adapt and retrain them for the property, and check what they find with physics simulations.</p>
+        <p>Right now that means:</p>
+        <ul class="doing">
+          <li>Steering a crystal generator toward materials that conduct heat well, using reinforcement learning</li>
+          <li>Crystal structure prediction, where I'm trying to get the right structure ranked first, not just somewhere in the top 20</li>
+          <li>Setting up the DFT pipeline that tells us whether a candidate would make a good permanent magnet</li>
+          <li>Learning to run DFT for thermal conductivity, so I can check candidates myself</li>
+        </ul>
+        <p>Next, I'd like to take the same approach to superconductors.</p>
+        <p>Before the PhD I earned an MS in computer science at USC, and worked as a Java developer and then a network engineer. I'm looking for an internship for summer 2027.</p>
+        <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field tone-blue">
     <div class="wrap split">
       <div class="lede">
         <h2>The same structure can carry heat thirty times better</h2>
-        <p>Diamond, silicon and germanium arrange their atoms in the same way. What differs is how heavy the atoms are and how stiff the bonds between them are. Tap the crystal above in each setting and you can watch the difference.</p>
-        <p>Chips, lasers and power electronics are limited by how fast heat can leave them, so better heat conductors matter. Most possible crystals have never been made or even simulated. I build models that propose new ones, predict how heat moves through them, and check the best with quantum-mechanical calculations.</p>
+        <p>Diamond, silicon and germanium arrange their atoms in the same way. What differs is how heavy the atoms are and how stiff the bonds between them are. Tap the crystal at the top in each setting and you can watch the difference.</p>
+        <p>Chips, lasers and power electronics are limited by how fast heat can leave them, so better heat conductors matter. Most possible crystals have never been made or even simulated, which is where generative models come in.</p>
       </div>
       <div>
         <dl class="bars">
@@ -61,7 +83,7 @@
     </div>
   </section>
 
-  <section class="section field tone-blue">
+  <section class="section">
     <div class="wrap">
       <div class="lede">
         <h2>Heat in a crystal is atoms vibrating together</h2>
@@ -72,18 +94,16 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section field">
     <div class="wrap">
       <div class="lede">
         <h2>What I'm working on</h2>
-        <p>Each project has a small demo you can try.</p>
+        <p>Each project has a demo you can try and a page of details.</p>
       </div>
       <ul class="tiles">
-        <li><a class="tone-violet" href="research.html#generate"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".5"><circle cx="12" cy="82" r="5.5"/><circle cx="26" cy="82" r="5.5"/><circle cx="26" cy="68" r="5.5"/><circle cx="40" cy="82" r="5.5"/><circle cx="40" cy="68" r="5.5"/><circle cx="40" cy="54" r="5.5"/><circle cx="54" cy="82" r="5.5"/><circle cx="54" cy="68" r="5.5"/></g><g fill="#ffc53a"><circle cx="68" cy="82" r="5.5"/><circle cx="68" cy="68" r="5.5"/><circle cx="82" cy="82" r="5.5"/><circle cx="76" cy="30" r="11"/></g></svg><h3>Generating crystals that conduct heat</h3><p>A generative model learns, round by round, to propose crystals that carry heat well.</p><span class="go">Run a training round</span></a></li>
-        <li><a class="tone-blue" href="research.html#carbon-nitrides"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".55"><path d="M8 28l16-9 16 9 16-9 16 9 16-9"/><path d="M8 54l16-9 16 9 16-9 16 9 16-9"/><path d="M8 80l16-9 16 9 16-9 16 9 16-9"/></g><g fill="#ffc53a"><circle cx="24" cy="45" r="6.5"/><circle cx="40" cy="54" r="6.5"/><circle cx="56" cy="45" r="6.5"/></g><circle cx="72" cy="54" r="5" fill="#ff8a1f"/><circle cx="8" cy="54" r="5" fill="#ff8a1f"/></svg><h3>Heat flow in carbon nitrides</h3><p>Why some carbon and nitrogen crystals move heat in every direction and others only along their layers.</p><span class="go">Heat an atom</span></a></li>
-        <li><a class="tone-orange" href="research.html#cost"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".55"><circle cx="16" cy="16" r="6"/><circle cx="48" cy="16" r="6"/><circle cx="80" cy="16" r="6"/><circle cx="16" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="16" cy="80" r="6"/><circle cx="48" cy="80" r="6"/><circle cx="80" cy="80" r="6"/></g><circle cx="57" cy="41" r="8" fill="#ffc53a"/><path d="M48 48l-13 10m0 0l2-9m-2 9l9-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>What a heat prediction costs</h3><p>Four ways to compute thermal conductivity, and what each one asks of a computer.</p><span class="go">Watch them run</span></a></li>
-        <li><a class="tone-plum" href="research.html#trusses"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".6"><path d="M12 30h52v52H12zM32 14h52v52H32zM12 30l20-16M64 30l20-16M64 82l20-16M12 82l20-16"/></g><g fill="none" stroke="#ffc53a" stroke-width="3.5" stroke-linecap="round"><path d="M12 30l52 52M64 30L12 82M64 30l20 36M64 82l20-68"/></g></svg><h3>Designing lattices for stiffness and heat</h3><p>How the shape of a 3D-printed lattice decides its stiffness and its heat flow.</p><span class="go">Change the shape</span></a></li>
+        <li><a class="tone-violet" href="research.html#generate"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".5"><circle cx="12" cy="82" r="5.5"/><circle cx="26" cy="82" r="5.5"/><circle cx="26" cy="68" r="5.5"/><circle cx="40" cy="82" r="5.5"/><circle cx="40" cy="68" r="5.5"/><circle cx="40" cy="54" r="5.5"/><circle cx="54" cy="82" r="5.5"/><circle cx="54" cy="68" r="5.5"/></g><g fill="#ffc53a"><circle cx="68" cy="82" r="5.5"/><circle cx="82" cy="82" r="5.5"/><circle cx="76" cy="30" r="11"/></g></svg><h3>Generating crystals that conduct heat</h3><p>Steering a generative model toward the rare crystals that carry heat well, with reinforcement learning and a capped reward.</p><span class="go">Train it</span></a></li><li><a class="tone-teal" href="research.html#structure"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" opacity=".55"><ellipse cx="48" cy="50" rx="40" ry="32"/><ellipse cx="52" cy="52" rx="26" ry="20"/></g><g fill="#fff" opacity=".6"><circle cx="20" cy="30" r="4"/><circle cx="80" cy="70" r="4"/><circle cx="30" cy="74" r="4"/><circle cx="74" cy="26" r="4"/></g><circle cx="55" cy="53" r="11" fill="none" stroke="#ffc53a" stroke-width="4"/><circle cx="55" cy="53" r="4.5" fill="#ffc53a"/></svg><h3>Predicting crystal structures</h3><p>Getting the right arrangement of atoms ranked first, given only a chemical formula.</p><span class="go">Try a formula</span></a></li><li><a class="tone-crimson" href="research.html#magnets"><svg viewBox="0 0 96 96" aria-hidden="true"><g stroke-width="5" stroke-linecap="round" fill="none"><g stroke="#ffc53a"><path d="M18 74V42m-8 10 8-10 8 10M48 74V42m-8 10 8-10 8 10M78 74V42m-8 10 8-10 8 10"/></g><g stroke="#fff" opacity=".55"><path d="M33 22v32m-8-10 8 10 8-10M63 54V22m-8 10 8-10 8 10"/></g></g></svg><h3>Finding new permanent magnets</h3><p>A DFT pipeline that computes whether a candidate would make a good magnet.</p><span class="go">Heat a magnet</span></a></li><li><a class="tone-blue" href="research.html#carbon-nitrides"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".55"><path d="M8 28l16-9 16 9 16-9 16 9 16-9"/><path d="M8 54l16-9 16 9 16-9 16 9 16-9"/><path d="M8 80l16-9 16 9 16-9 16 9 16-9"/></g><g fill="#ffc53a"><circle cx="24" cy="45" r="6.5"/><circle cx="40" cy="54" r="6.5"/><circle cx="56" cy="45" r="6.5"/></g><circle cx="72" cy="54" r="5" fill="#ff8a1f"/><circle cx="8" cy="54" r="5" fill="#ff8a1f"/></svg><h3>Heat flow in carbon nitrides</h3><p>Which carbon nitrides conduct heat best, and why layered ones prefer one direction.</p><span class="go">Heat an atom</span></a></li><li><a class="tone-orange" href="research.html#force-constants"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".55"><circle cx="16" cy="16" r="6"/><circle cx="48" cy="16" r="6"/><circle cx="80" cy="16" r="6"/><circle cx="16" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="16" cy="80" r="6"/><circle cx="80" cy="80" r="6"/></g><circle cx="57" cy="41" r="8" fill="#ffc53a"/><circle cx="41" cy="86" r="8" fill="#ffc53a"/><path d="M48 48l-13 10m0 0l2-9m-2 9l9-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>FC2, FC3 and what they cost</h3><p>Computing thermal conductivity from first principles, and four ways to make it cheaper.</p><span class="go">Watch them run</span></a></li><li><a class="tone-plum" href="research.html#trusses"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".6"><path d="M12 30h52v52H12zM32 14h52v52H32zM12 30l20-16M64 30l20-16M64 82l20-16M12 82l20-16"/></g><g fill="none" stroke="#ffc53a" stroke-width="3.5" stroke-linecap="round"><path d="M12 30l52 52M64 30L12 82M64 30l20 36M64 82l20-68"/></g></svg><h3>Lattices for stiffness and heat</h3><p>A limit linking how stiff and how conductive a 3D-printed lattice can be.</p><span class="go">Change the shape</span></a></li>
       </ul>
+      <p style="margin-top:1.5rem">Next, I'd like to look for superconductors the same way. <a href="research.html#superconductors">Read about it</a></p>
     </div>
   </section>
 </main>
@@ -92,12 +112,11 @@
   <div class="wrap">
     <div class="lede">
       <h2>Work with me</h2>
-      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
-      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and first-principles simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials, magnets or generative models for materials.</p>
     </div>
-    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
-    <!-- To add email or Google Scholar later, put one of these inside the list above:
-    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add Google Scholar later, put this inside the list above:
     <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
     -->
   </div>

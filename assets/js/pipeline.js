@@ -1,118 +1,196 @@
-/* The search demo on the research page: a toy version of the training loop.
-   Every number in it is made up. Each dot is one proposed crystal. */
+/* The training-loop demo on the research page.
+   The histogram is the real training data: 3,149 crystals with computed thermal conductivity.
+   The training run is an illustration that follows simple rules (all in log10 of W/m·K):
+   - the generator's proposals spread around a centre that moves up each round;
+   - with a cap, the reward stops rising at the cap, so the centre settles there, and the cap
+     is raised once the centre has reached it for two rounds in a row;
+   - without a cap, the centre keeps climbing;
+   - predictions run a little high everywhere, and past about 400 W/m·K the highest ones are
+     mostly the predictor's mistakes, so the checked value falls as the prediction rises;
+   - without the KL penalty the spread narrows round by round (less variety), and the predictor
+     overrates the one family the generator narrows to. */
 
-import { watch, color, glow } from './figures.js';
+import { watch } from './figures.js';
 
 const root = document.querySelector('.search');
-if (root) init();
+
+const DATA = [[0, 1.699, 3030], [1.699, 2, 69], [2, 2.301, 28], [2.301, 2.602, 11], [2.602, 2.903, 6], [2.903, 3.204, 4], [3.204, 3.505, 1]];
+const CAPS = [200, 300, 400].map(Math.log10), HONEST = Math.log10(400), R = 30, SHOW = 24;
+const LO = 0, HI = 4;                                   // axis: 1 to 10,000 W/m·K
+
+function script(cap, kl) {
+  let P = 0.55, S = 0.34, level = 0, held = 0;
+  const rounds = [];
+  for (let r = 0; r < R; r++) {
+    const c = cap ? CAPS[level] : null;
+    const narrow = kl ? 0 : Math.min(1, r / 14);
+    let T = P <= HONEST ? P - 0.1 : HONEST - 0.1 - 0.6 * (P - HONEST);
+    T -= 0.35 * narrow;
+    rounds.push({ P, S, T, cap: c, raised: false });
+    // move for the next round
+    const speed = kl ? 1 : 1.15;
+    if (cap) P += Math.max(0, Math.min(0.19 * speed, (c + 0.05 - P) * 0.5));
+    else P += P < 2.2 ? 0.19 * speed : kl ? 0.07 : 0.11;
+    S = kl ? 0.34 : Math.max(0.06, S * 0.9);
+    if (cap) {
+      held = P >= c - 0.03 ? held + 1 : 0;
+      if (held >= 2 && level < CAPS.length - 1) { level++; held = 0; }
+    }
+  }
+  return rounds;
+}
 
 function init() {
   const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d');
-  const say = root.querySelector('.readout'), next = root.querySelector('#next'), alt = root.querySelector('#alt');
-  const list = root.querySelector('.rounds'), listBox = root.querySelector('#rounds-box');
-  const radios = [...root.querySelectorAll('input[name=step]')];
+  const say = root.querySelector('.readout'), play = root.querySelector('#train'), again = root.querySelector('#train-again');
+  const outCap = root.querySelector('#rl-cap'), outPred = root.querySelector('#rl-pred'), outReal = root.querySelector('#rl-real');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let cap = true, kl = true, rounds = script(cap, kl), dots = [], shown = 0, playing = false, clock = 0, w = 0, h = 0, L = {};
+  const fmt = v => { const k = 10 ** v; return k >= 1000 ? Math.round(k / 100) * 100 : k >= 100 ? Math.round(k / 10) * 10 : k >= 10 ? Math.round(k) : k.toFixed(1); };
+  const num = v => Number(fmt(v)).toLocaleString('en-US');
 
-  const N = 240, KEEP = 48, TOP = 5, HIGH = 0.62;
-  const MEANS = [0.30, 0.38, 0.46, 0.53, 0.59, 0.64]; // the generator improves a little each round
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const bell = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
-  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const fold = x => { x = Math.abs(x); return x > 0.98 ? 1.96 - x : Math.max(0.01, x); }; // keeps scores between 0 and 1 without piling up at the ends
-
-  let round = 0, step = 0, dots = [], kept = new Set(), top = [], counts = [], w = 0, h = 0, far, near;
-
-  function generate() {
-    dots = Array.from({ length: N }, () => {
-      const truth = fold(MEANS[round] + bell() * 0.5);
-      return { truth, guess: fold(truth + bell() * 0.4), sim: fold(truth + bell() * 0.1), sx: rnd(), sy: rnd(), x: 0, y: 0, r: 0, a: 0, t: -1, fresh: true };
-    });
-    kept = new Set(dots.slice().sort((a, b) => b.guess - a.guess).slice(0, KEEP));
-    top = [...kept].sort((a, b) => b.sim - a.sim).slice(0, TOP).sort((a, b) => a.truth - b.truth);
+  function sow() {   // the proposals drawn for each round, from a fixed seed
+    let s = 3;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const z = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831853 * v); };
+    dots = rounds.map(r => Array.from({ length: SHOW }, () => ({ v: r.P + r.S * z(), j: rnd() - 0.5 })));
   }
 
-  /* where every dot should be for the current step */
-  function aim() {
-    if (!w) return;
-    const R = clamp(w / 110, 3.2, 7), pitch = 2 * R + 1.5, bins = Math.max(8, Math.floor((w - 2 * R) / pitch));
-    const left = (w - bins * pitch) / 2 + pitch / 2, fill = new Array(bins).fill(0);
-    const stack = (d, key) => { const b = Math.min(bins - 1, Math.floor(d[key] * bins)); d.tx = left + b * pitch; d.ty = h - R - 3 - fill[b]++ * pitch; d.tt = d[key]; };
-    for (const d of dots) { d.tr = R; d.ta = 1; d.ring = false; }
-    if (step === 0) for (const d of dots) { d.tx = R + d.sx * (w - 2 * R); d.ty = R + d.sy * (h - 2 * R); d.tt = -1; }
-    else {
-      const out = dots.filter(d => !kept.has(d)), isTop = new Set(top);
-      if (step === 1) dots.forEach(d => stack(d, 'guess'));
-      else {
-        out.forEach(d => { stack(d, 'guess'); d.ta = step === 2 ? 0.2 : 0.12; });
-        [...kept].filter(d => step === 2 || !isTop.has(d)).forEach(d => { stack(d, 'sim'); if (step === 3) d.ta = 0.28; });
-      }
-      if (step === 3) {
-        const big = R * 2.3; let x = 0;
-        top.forEach(d => { x = Math.max(big + 2 + d.truth * (w - 2 * big - 4), x + 2 * big + 3); d.tx = x; d.ty = h * 0.3; d.tr = big; d.tt = d.truth; d.ring = true; });
-        const over = x + big + 2 - w;
-        if (over > 0) top.forEach(d => { d.tx -= over; });
-      }
-    }
-    for (const d of dots) if (d.fresh) { d.x = d.tx; d.y = d.ty; d.r = d.tr; d.fresh = false; }
+  function layout() {
+    const hist = Math.round(Math.min(120, Math.max(56, w * 0.17))), gut = w < 420 ? 36 : 42;
+    L = { top: 26, bottom: h - 26, hl: 4, hr: 4 + hist, pl: 4 + hist + gut, pr: w - 6 };
   }
+  const Y = v => L.bottom - (Math.max(LO, Math.min(HI, v)) - LO) / (HI - LO) * (L.bottom - L.top);
+  const X = r => L.pl + (r + 0.5) / R * (L.pr - L.pl);
 
-  const paint = () => { far = color('--fig-far', canvas); near = color('--fig-near', canvas); };
-  function draw() {
+  function draw(grow = 1) {
     if (!w) return;
-    if (!far) paint();
     ctx.clearRect(0, 0, w, h);
-    for (const pass of [0, 1]) for (const d of dots) {
-      if (d.ring !== !!pass) continue;
-      ctx.globalAlpha = clamp(d.a, 0, 1);
-      ctx.fillStyle = d.t < 0 ? near : glow(far, d.t);
-      ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(0.5, d.r), 0, 7); ctx.fill();
-      if (d.ring && d.r > d.tr * 0.8) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); }
+    const font = (wt, px) => `${wt} ${px}px "Mona Sans", system-ui, sans-serif`;
+    // the region where predictions are almost always too high
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.fillRect(L.pl, L.top, L.pr - L.pl, Y(3) - L.top);
+    // grid and labels
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = font(500, 11); ctx.textAlign = 'center';
+    for (let e = 0; e <= 4; e++) {
+      const y = Math.round(Y(e)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(L.pl, y); ctx.lineTo(L.pr, y); ctx.stroke();
+      ctx.fillText((10 ** e).toLocaleString('en-US'), (L.hr + L.pl) / 2, y + 4);
+    }
+    ctx.textAlign = 'left'; ctx.font = font(600, 12); ctx.fillStyle = '#fff';
+    ctx.fillText('Training data', L.hl, 14);
+    ctx.fillText(w < 500 ? 'Proposals by round' : 'Proposals, round by round', L.pl, 14);
+    ctx.font = font(500, 11); ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    if (L.pr - L.pl > 320) ctx.fillText('Over 1,000: almost always an overestimate', L.pl + 6, Y(3) - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('W/m·K', L.pr, 14);
+    ctx.textAlign = 'center';
+    for (const r of [1, 10, 20, 30]) ctx.fillText(r === 1 ? 'Round 1' : r, X(r - 1), h - 8);
+    // the training data: bars grow left from the axis, labelled with counts
+    const span = L.hr - L.hl;
+    for (const [a, b, n] of DATA) {
+      const y0 = Y(b) + 1, y1 = Y(a) - 1, len = Math.max(2, n / 3030 * span);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fillRect(L.hr - len, y0, len, Math.max(1, y1 - y0));
+      ctx.font = font(650, 11);
+      if (len > 40) { ctx.fillStyle = '#241659'; ctx.textAlign = 'left'; ctx.fillText(n.toLocaleString('en-US'), L.hr - len + 5, (y0 + y1) / 2 + 4); }
+      else { ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(n, L.hr - len - 4, (y0 + y1) / 2 + 4); }
+    }
+    // proposals, then the cap, then the checked line
+    const pitch = (L.pr - L.pl) / R, rad = Math.max(1.7, Math.min(3.2, pitch * 0.2)), many = w < 500 ? 14 : SHOW;
+    for (let r = 0; r < shown; r++) {
+      const k = r === shown - 1 ? grow : 1, c = rounds[r].cap;
+      for (const d of dots[r].slice(0, many)) {
+        const x = X(r) + d.j * pitch * 0.55, y = Y(d.v), over = c != null && d.v > c;
+        ctx.globalAlpha = 0.85 * k;
+        if (d.v > HI) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x, L.top - 1); ctx.lineTo(x - 3, L.top + 5); ctx.lineTo(x + 3, L.top + 5); ctx.fill(); continue; }
+        ctx.beginPath(); ctx.arc(x, y, rad * (0.4 + 0.6 * k), 0, 7);
+        if (over) { ctx.strokeStyle = '#d9d1fa'; ctx.lineWidth = 1.2; ctx.stroke(); }
+        else { ctx.fillStyle = '#d9d1fa'; ctx.fill(); }
+      }
     }
     ctx.globalAlpha = 1;
-  }
-  function ease(dt) {
-    const f = calm.matches ? 1 : 1 - Math.exp(-dt * 6);
-    let moving = false;
-    for (const d of dots) {
-      const before = d.x + d.y + d.r * 9 + d.a * 50 + d.t * 50;
-      d.x += (d.tx - d.x) * f; d.y += (d.ty - d.y) * f; d.r += (d.tr - d.r) * f; d.a += (d.ta - d.a) * f; d.t += (d.tt - d.t) * f;
-      moving ||= Math.abs(before - (d.x + d.y + d.r * 9 + d.a * 50 + d.t * 50)) > 1e-3;
+    if (cap && shown) {
+      ctx.strokeStyle = '#ffc53a'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let r = 0; r < shown; r++) { const y = Y(rounds[r].cap), x0 = L.pl + r / R * (L.pr - L.pl), x1 = x0 + pitch; r ? ctx.lineTo(x0, y) : ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+      ctx.stroke();
+      const last = rounds[shown - 1];
+      let from = shown - 1; while (from > 0 && rounds[from - 1].cap === last.cap) from--;
+      ctx.fillStyle = '#ffc53a'; ctx.font = font(650, 12); ctx.textAlign = 'left';
+      ctx.fillText(`Cap ${num(last.cap)}`, Math.min(L.pl + from * pitch + 2, L.pr - 52), Y(last.cap) - 6);
     }
-    if (moving) draw();
+    if (shown) {
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let r = 0; r < shown; r++) { const x = X(r), y = Y(rounds[r].T); r ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+      const r = shown - 1; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#241659'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X(r), Y(rounds[r].T), 4.5, 0, 7); ctx.fill(); ctx.stroke();
+    }
   }
 
-  function show() {
-    const last = round === MEANS.length - 1;
-    if (step >= 1 && counts[round] == null) counts[round] = dots.filter(d => d.guess > HIGH).length;
-    radios.forEach((r, i) => { r.checked = i === step; });
-    say.innerHTML = [
-      `<b>Round ${round + 1}.</b> A diffusion model proposes ${N} new crystals. I build on MatterGen and MatInvent, two open-source projects. Nothing is scored yet.`,
-      `<b>${counts[round]} of ${N} score high.</b> A fast neural network, ALIGNN, scores every proposal. Further right and brighter is better. These scores are the reward that teaches the generator.`,
-      `<b>The best ${KEEP} get a physics simulation.</b> Forces come from a machine-learned model, NequIP, and heat flow from phono3py. Some slide back, because the first score was rough.`,
-      `<b>Only the top ${TOP} reach the slowest, most trusted check.</b> Density functional theory solves for the electrons directly.`,
-    ][step];
-    next.textContent = ['Score them', last ? 'Check the best ones' : 'Reward the model and go again', `Verify the top ${TOP}`, 'Start over'][step];
-    alt.hidden = step !== 1 || last;
-    listBox.hidden = !counts.length;
-    list.innerHTML = counts.map((c, i) => `<li><span>Round ${i + 1}</span><i style="--w:${Math.min(100, c / N * 200)}"></i><b>${c}</b></li>`).join('');
-    aim(); draw();
+  function words() {
+    const n = shown, r = rounds[n - 1];
+    if (!n) return '<b>Press Train to run 30 rounds.</b> Each column will be one round of proposals, placed by the conductivity the predictor gives them.';
+    const narrow = !kl && n > 8 ? ' Without the KL penalty, the proposals also narrow to one family of crystals, which the predictor happens to overrate.' : '';
+    if (n === R) {
+      const p = num(r.P), t = num(r.T);
+      if (cap && kl) return `<b>Done. Predictions settled around ${p} W/m·K and the checked values around ${t}.</b> The generator was never paid for predictions it couldn't back up, and the KL penalty kept it close to what it learned from real crystals.`;
+      if (cap) return `<b>Done. Predictions reach ${p} W/m·K, but the checked values sit near ${t}.</b> The cap held the predictions in check, but without the KL penalty the generator narrowed to one family that the predictor overrates.`;
+      if (kl) return `<b>Done. Predictions reached about ${p} W/m·K, while the checked values fell to about ${t}.</b> With no cap, the generator learned to produce what fools the predictor. The KL penalty only slowed it down.`;
+      return `<b>Done. Predictions ran off the top of the chart, past 10,000 W/m·K, while the checked values fell to about ${t}.</b> With neither the cap nor the KL penalty, the generator forgot what a sensible crystal looks like.`;
+    }
+    if (n === 1) return '<b>Round 1. The generator starts out like the data it learned from:</b> most proposals are poor heat conductors.';
+    if (cap) {
+      const prev = rounds[n - 2];
+      if (r.cap > prev.cap) return `<b>Round ${n}. Proposals reliably reach ${num(prev.cap)} W/m·K, so the cap moves up to ${num(r.cap)}.</b>${narrow}`;
+      if (r.P >= r.cap - 0.05) return `<b>Round ${n}. Most proposals now reach the cap.</b> Anything predicted above it, the hollow dots, earns the same reward, so there is nothing to gain from the predictor's overestimates.${narrow}`;
+      return `<b>Round ${n}. The reward rises with the predicted conductivity, up to the cap at ${num(r.cap)} W/m·K.</b> The generator moves toward better conductors.${narrow}`;
+    }
+    if (r.P > HONEST) return `<b>Round ${n}. With no cap, a higher prediction always earns more.</b> Past about 400 W/m·K the highest predictions are mostly the predictor's mistakes, so the checked values fall while the predictions climb.${narrow}`;
+    return `<b>Round ${n}. The reward rises with the predicted conductivity, with no limit.</b> So far the generator is moving toward better conductors.${narrow}`;
   }
-  function go(to) { step = to; show(); }
-  function again(reset) {
-    if (reset) { round = 0; counts = []; seed = 11; } else round++;
-    generate(); go(0);
+  function stats() {
+    const r = shown ? rounds[shown - 1] : null;
+    outCap.textContent = !cap ? 'None' : r ? num(r.cap) : num(CAPS[0]);
+    outPred.textContent = r ? num(r.P) : '–';
+    outReal.textContent = r ? num(r.T) : '–';
+    play.textContent = playing ? 'Pause' : shown === R ? 'Train again' : shown ? 'Keep training' : 'Train';
+  }
+  let said = '';
+  function update() {
+    const text = words();
+    if (text !== said) { said = text; say.innerHTML = text; }
+    stats();
+  }
+  function restart(go) {
+    root.classList.toggle('nocap', !cap);
+    rounds = script(cap, kl); sow(); shown = 0; clock = 0; playing = false;
+    if (go) start(); else { update(); draw(); }
+  }
+  function start() {
+    if (shown === R) { shown = 0; }
+    if (calm.matches) { shown = R; playing = false; update(); draw(); return; }
+    playing = true; clock = 0.6; update();
   }
 
-  next.addEventListener('click', () => {
-    if (step === 0) go(1);
-    else if (step === 1) round === MEANS.length - 1 ? go(2) : again(false);
-    else if (step === 2) go(3);
-    else again(true);
-  });
-  alt.addEventListener('click', () => go(2));
-  radios.forEach((r, i) => r.addEventListener('change', () => go(i)));
+  play.addEventListener('click', () => { if (playing) { playing = false; update(); } else start(); });
+  again.addEventListener('click', () => restart(true));
+  root.querySelectorAll('input[name=rl-cap]').forEach(r => r.addEventListener('change', () => { cap = r.value === 'on'; restart(true); }));
+  root.querySelectorAll('input[name=rl-kl]').forEach(r => r.addEventListener('change', () => { kl = r.value === 'on'; restart(true); }));
 
-  generate(); show();
-  watch(canvas, (cw, ch, ratio) => { w = cw; h = ch; ctx.setTransform(ratio, 0, 0, ratio, 0, 0); aim(); draw(); }, ease, () => { paint(); draw(); });
+  sow(); update();
+  watch(canvas, (cw, ch, ratio) => { w = cw; h = ch; ctx.setTransform(ratio, 0, 0, ratio, 0, 0); layout(); draw(); },
+    dt => {
+      if (!playing) return;
+      clock += dt;
+      if (clock >= 0.6) {
+        clock = 0;
+        if (shown < R) { shown++; update(); }
+        if (shown === R) { playing = false; update(); }
+      }
+      draw(Math.min(1, clock / 0.35 + (shown === R && !playing ? 1 : 0)));
+    }, () => draw(), () => { if (!shown && !playing) start(); });
 }
+
+if (root) init();

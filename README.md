@@ -29,13 +29,17 @@ Then open http://localhost:8000
 | File | What it holds |
 |---|---|
 | `index.html`, `research.html`, `lab.html`, `cv.html` | The pages. All the text is here. |
+| `assets/img/photo.png` | Your portrait, used exactly as supplied. |
 | `assets/css/site.css` | Design. Colors are at the top, one "tone" per page and project. |
 | `assets/js/crystal.js` | The live crystal on the home page |
 | `assets/js/chain.js` | The vibrating chain |
 | `assets/js/kappa.js` | The conductivity chart and its data |
-| `assets/js/pipeline.js` | Research: the training-round demo |
-| `assets/js/figures.js` | Research: the heat-flow crystals and the lattices |
-| `assets/js/cost.js` | Research: the four ways to compute forces |
+| `assets/js/pipeline.js` | Research: the training-loop demo |
+| `assets/js/csp.js` | Research: the structure-prediction demo |
+| `assets/js/magnets.js` | Research: the spin demo for magnets |
+| `assets/js/figures.js` | Research: the carbon-nitride crystals and the lattice limit plot |
+| `assets/js/cost.js` | Research: FC2 and FC3 and what they cost |
+| `assets/js/fc.js` | Phonon lab: the FC2 and FC3 energy curve |
 | `assets/js/site.js` | A few lines shared by every page |
 
 Email and Google Scholar icon links are ready but switched off. Search for "Add these when you are ready" at the bottom of each page.

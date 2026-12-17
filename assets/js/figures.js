@@ -88,8 +88,8 @@ const shapes = {
   },
   cubic() {
     const points = [];
-    for (let i = 0; i <= 3; i++) for (let j = 0; j <= 3; j++) for (let k = 0; k <= 3; k++) points.push([(i - 1.5) * 1.3, (j - 1.5) * 1.3, (k - 1.5) * 1.3]);
-    return { points, bonds: link(points, 1.3), weak: [], dot: 0.07, rod: 0.07, tilt: 0.42, size: 3.35 };
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) for (let k = 0; k <= 4; k++) points.push([(i - 2) * 1.3, (j - 2) * 1.3, (k - 2) * 1.3]);
+    return { points, bonds: link(points, 1.3), weak: [], dot: 0.07, rod: 0.07, tilt: 0.42, size: 4.2 };
   },
 };
 
@@ -97,11 +97,11 @@ const shapes = {
    heat then flows along the bonds: fast along solid bonds, slowly across dashed ones. */
 export function structure(canvas, opts = {}) {
   const ctx = canvas.getContext('2d');
-  let s, T, at = [], yaw = 0.55, tilt = 0.4, w = 0, h = 0, far, near, hot = false, lastWarm = -1;
+  let s, T, at = [], yaw = 0.55, tilt = 0.4, w = 0, h = 0, far, near, hot = false, lastWarm = -1, src = -1, tickN = 0;
 
   function load(kind) {
     s = shapes[kind]();
-    tilt = s.tilt; T = new Float32Array(s.points.length); hot = false;
+    tilt = s.tilt; T = new Float32Array(s.points.length); hot = false; src = -1; lastWarm = -1;
     report(); draw();
   }
   const paint = () => { far = rgb(color('--fig-far', canvas)); near = rgb(color('--fig-near', canvas)); };
@@ -145,7 +145,7 @@ export function structure(canvas, opts = {}) {
     for (let n = 0; n < 2; n++) {
       const a = dt / 2 * 7, next = Float32Array.from(T);
       for (const [i, j] of s.bonds) { const q = a * (T[j] - T[i]); next[i] += q; next[j] -= q; }
-      for (const [i, j] of s.weak) { const q = a * 0.012 * (T[j] - T[i]); next[i] += q; next[j] -= q; }
+      for (const [i, j] of s.weak) { const q = a * 0.004 * (T[j] - T[i]); next[i] += q; next[j] -= q; }
       const cool = 1 - 0.15 * dt / 2;
       for (let i = 0; i < T.length; i++) T[i] = next[i] * cool;
     }
@@ -155,9 +155,9 @@ export function structure(canvas, opts = {}) {
   }
   function report() {
     const warm = T.reduce((n, t) => n + (t > 0.04), 0);
-    if (warm !== lastWarm) { lastWarm = warm; opts.onHeat?.(warm, T.length); }
+    if (warm !== lastWarm || (hot && ++tickN % 12 === 0)) { lastWarm = warm; opts.onHeat?.(warm, T.length, T, s.points, src); }
   }
-  function heat(i) { T[i] += 12; hot = true; report(); draw(); }
+  function heat(i) { T.fill(0); T[i] = 12; src = i; hot = true; report(); draw(); }
   function pick(x, y) {
     let best = -1, score = 34;
     at.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y) - p[2] * 2; if (d < score) { score = d; best = i; } });
@@ -205,53 +205,86 @@ export function structure(canvas, opts = {}) {
   };
 }
 
-/* ---------- carbon nitrides: sheets against a framework ---------- */
+/* ---------- carbon nitrides: layered against isotropic ---------- */
 const nitride = document.querySelector('#nitride');
 if (nitride) {
-  const count = document.querySelector('#nitride-count'), say = document.querySelector('#nitride-say');
+  const say = document.querySelector('#nitride-say'), spread = document.querySelector('#spread');
   const LINES = {
-    sheets: 'In sheets, heat races along the layer you touched and only leaks slowly into the others.',
-    framework: 'In a framework, bonds run in every direction, so heat spreads through the whole crystal.',
+    sheets: 'Layered crystals are anisotropic: heat races along the layer you touched and only leaks slowly into the others.',
+    framework: 'In an isotropic framework, bonds run in every direction, so heat spreads about equally every way.',
   };
+  let kind = 'sheets';
   const view = structure(nitride, {
     tap: true,
-    onHeat: (warm, all) => { count.textContent = `Warm atoms: ${warm} of ${all}.`; },
+    onHeat: (warm, all, T, pts, src) => {
+      if (src < 0 || warm < 2) { spread.innerHTML = ''; say.textContent = LINES[kind]; return; }
+      let s = 0, side = 0, up = 0;
+      const o = pts[src];
+      T.forEach((t, i) => { const p = pts[i]; s += t; side += t * ((p[0] - o[0]) ** 2 + (p[2] - o[2]) ** 2) / 2; up += t * (p[1] - o[1]) ** 2; });
+      const a = Math.sqrt(side / s), b = Math.sqrt(up / s), most = Math.max(a, b, 1e-6);
+      spread.innerHTML = [[kind === 'sheets' ? 'Spread along the layers' : 'Spread sideways', a], [kind === 'sheets' ? 'Spread across the layers' : 'Spread up and down', b]]
+        .map(([n, v]) => `<div><dt>${n}</dt><dd>${v.toFixed(1)} bond lengths</dd><i style="--w:${v / most * 100}"></i></div>`).join('');
+      const r = a / Math.max(b, 0.05);
+      say.innerHTML = `<b>${warm} of ${all} atoms warm.</b> ` + (kind === 'sheets'
+        ? (r > 1.5 ? `Heat has spread ${r < 10 ? r.toFixed(1) : Math.round(r)} times farther along the layers than across them. That is anisotropy.` : LINES.sheets)
+        : `Heat spreads about the same distance every way${r > 0 ? ` (ratio ${r.toFixed(1)})` : ''}. That is isotropy.`);
+    },
     seen: () => { if (!calm.matches) setTimeout(() => view.heatMiddle(), 400); },
   });
-  const use = kind => { view.load(kind); say.textContent = LINES[kind]; };
+  const use = k => { kind = k; view.load(k); spread.innerHTML = ''; say.textContent = LINES[k]; };
   document.querySelectorAll('input[name=nitride]').forEach(r => r.addEventListener('change', () => { use(r.value); if (!calm.matches) setTimeout(() => view.heatMiddle(), 350); }));
   document.querySelector('#nitride-heat').addEventListener('click', () => view.heatMiddle());
   use('sheets');
 }
 
-/* ---------- truss lattices ----------
-   Thin-strut estimates for pin-jointed lattices with cubic symmetry.
-   rho = share of the volume that is material, r/l = strut radius / strut length.
-     octet truss:   rho = 6*sqrt(2)*pi*(r/l)^2   E/Es = rho/9   G/Es = rho/12
-     simple cubic:  rho = 3*pi*(r/l)^2           E/Es = rho/3   G = 0 (struts bend instead)
-     both:          conductivity k/ks = rho/3
-   Shear is shown against the solid's shear stiffness, Gs = Es/2.6 (Poisson's ratio 0.3). */
+/* ---------- truss lattices against the stiffness limit ----------
+   Slender struts carrying load by stretching. rho = share of the volume that is material.
+   Conductivity of any cubic strut lattice: k/ks = rho/3, the same in every direction.
+   Stiffness E/Es per unit rho (computed from the strut directions):
+     octet truss:  [100] 1/9, [110] 1/6, [111] 1/5
+     simple cubic: [100] 1/3, [110] and [111] 0 (nothing braces the squares, so it shears). */
 const truss = document.querySelector('#truss');
 if (truss) {
+  const STIFF = { octet: { 100: 1 / 9, 110: 1 / 6, 111: 1 / 5 }, cubic: { 100: 1 / 3, 110: 0, 111: 0 } };
   const slider = document.querySelector('#amount'), label = document.querySelector('#amount-value');
-  const meters = document.querySelector('#truss-meters'), say = document.querySelector('#truss-say');
+  const svg = document.querySelector('#bound'), say = document.querySelector('#truss-say');
   const view = structure(truss);
   const pct = x => (x * 100 < 10 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
-  let shownKind;
+  let shownKind, state = {};
+  const P = { l: 34, r: 12, t: 14, b: 34 }, MAX = 0.07;
+  function plot() {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W) return;
+    const X = v => P.l + v / MAX * (W - P.l - P.r), Y = v => H - P.b - v / MAX * (H - P.t - P.b);
+    const { k, E } = state;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = `<line class="grid" x1="${X(0)}" x2="${X(MAX)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="grid" x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(MAX)}"/>
+      <path d="M${X(0)},${Y(0)}L${X(MAX)},${Y(MAX)}" stroke="#ffc53a" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text class="name" x="${X(MAX * 0.62)}" y="${Y(MAX * 0.62) - 10}" text-anchor="end">Limit: stiffness = conduction</text>
+      <path d="M${X(0)},${Y(0)}L${X(k)},${Y(E)}" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+      <circle cx="${X(k)}" cy="${Y(E)}" r="8.5" fill="#ffc53a" stroke="#1b1b1b" stroke-width="2"/>
+      <text x="${W - P.r}" y="${H - 8}" text-anchor="end">Heat conduction, share of solid →</text>
+      <text x="${X(0) + 4}" y="${P.t}" >↑ Stiffness, share of solid</text>`;
+  }
   const set = () => {
-    const kind = document.querySelector('input[name=lattice]:checked').value, octet = kind === 'octet', rho = slider.value / 1000;
+    const kind = document.querySelector('input[name=lattice]:checked').value, dir = document.querySelector('input[name=dir]:checked').value, rho = slider.value / 1000;
     if (kind !== shownKind) { view.load(kind); shownKind = kind; }
-    const ratio = Math.sqrt(rho / ((octet ? 6 * Math.SQRT2 : 3) * Math.PI)), rod = ratio * (octet ? Math.SQRT2 : 1.3);
+    const octet = kind === 'octet', ratio = Math.sqrt(rho / ((octet ? 6 * Math.SQRT2 : 3) * Math.PI)), rod = ratio * (octet ? Math.SQRT2 : 1.3);
     view.set({ rod, dot: rod });
-    const rows = [['Heat conduction', rho / 3], ['Stiffness, pushed along an edge', octet ? rho / 9 : rho / 3], ['Stiffness, sheared', octet ? rho / 12 * 2.6 : 0]];
-    meters.innerHTML = rows.map(([name, v]) => `<div><dt>${name}</dt><dd>${v ? pct(v) : 'almost none'}</dd><i style="--w:${v / 0.07 * 100}"></i></div>`).join('');
+    state = { k: rho / 3, E: rho * STIFF[kind][dir] };
     label.textContent = pct(rho) + ' of the volume';
     slider.setAttribute('aria-valuetext', label.textContent);
-    say.innerHTML = octet
-      ? '<b>The octet truss resists every kind of load.</b> Its diagonal struts stretch instead of bending.'
-      : '<b>Same material, same heat flow, three times stiffer along an edge.</b> But it folds when sheared, because nothing braces the squares.';
+    const share = state.E / state.k;
+    const where = { 100: 'along an edge', 110: 'along a face diagonal', 111: 'along a body diagonal' }[dir];
+    say.innerHTML = share >= 0.999
+      ? `<b>On the limit ${where}.</b> The simple cubic lattice's struts point exactly this way, so all of them carry the load by stretching. It conducts ${pct(state.k)} as well as a solid block and is just as stiff, relatively.`
+      : share === 0
+        ? `<b>Almost no stiffness ${where}.</b> Nothing braces the squares, so the lattice shears instead of resisting. Heat still flows just as well, so it sits far below the limit.`
+        : `<b>${Math.round(share * 100)}% of the limit ${where}.</b> The octet truss resists load in every direction because its diagonal struts stretch instead of bending, but no direction reaches the limit.`;
+    plot();
   };
   slider.addEventListener('input', set);
-  document.querySelectorAll('input[name=lattice]').forEach(r => r.addEventListener('change', set));
+  document.querySelectorAll('input[name=lattice], input[name=dir]').forEach(r => r.addEventListener('change', set));
+  new ResizeObserver(plot).observe(svg);
   set();
 }

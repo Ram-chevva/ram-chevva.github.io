@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Phonon lab, Ramm Chevva</title>
-<meta name="claude:search" content="Interactive physics page about phonons and heat in crystals. Sliders change a vibrating chain of two kinds of atoms beside its dispersion curve, and a chart compares the thermal conductivity of 32 real crystals by atomic mass or Debye temperature.">
-<meta name="description" content="Two hands-on figures about how heat moves through crystals.">
+<title>Phonon lab, Ram Chevva</title>
+<meta name="claude:search" content="Interactive physics page about phonons and heat in crystals. Sliders change a vibrating chain of two kinds of atoms beside its dispersion curve, a second figure shows a bond energy curve where FC2 sets the stiffness and FC3 the lopsidedness, and a chart compares the thermal conductivity of 32 real crystals.">
+<meta name="description" content="Hands-on figures about how heat moves through crystals: phonons, FC2 and FC3, and real conductivities.">
+<meta name="author" content="Ram Linga Reddy Chevva">
 <meta name="theme-color" content="#0a3550">
-<meta property="og:title" content="Phonon lab, Ramm Chevva">
-<meta property="og:description" content="Two hands-on figures about how heat moves through crystals.">
+<meta property="og:title" content="Phonon lab, Ram Chevva">
+<meta property="og:description" content="Hands-on figures about how heat moves through crystals: phonons, FC2 and FC3, and real conductivities.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,10 +22,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead inv tone-blue">
   <div class="wrap">
-    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ramm Chevva</a><ul><li><a href="research.html">Research</a></li><li><a href="lab.html" aria-current=page>Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ram Chevva</a><ul><li><a href="research.html">Research</a></li><li><a href="lab.html" aria-current=page>Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
     <div class="intro">
       <h1>Phonon lab</h1>
-      <p>Two things to play with, to see why some crystals move heat so much better than others.</p>
+      <p>Three things to play with, to see why some crystals move heat so much better than others.</p>
     </div>
   </div>
 </header>
@@ -37,6 +38,24 @@
         <p>This is the simplest model of a vibrating crystal: light and heavy atoms in a row, joined by springs. Change the wavelength and watch how fast the energy moves. You can also drag the dot along the curves.</p>
       </div>
       <div style="margin-top:2rem" data-chain="full" class="chain"></div>
+    </div>
+  </section>
+
+  <section class="section field tone-orange" id="fc">
+    <div class="wrap fc">
+      <div class="lede">
+        <h2>FC2 and FC3: the springs between atoms</h2>
+        <p>Pull two bonded atoms apart or push them together and the energy rises. Near the bottom, the curve is set by FC2, the second-order force constant: the stiffness of the spring. FC3, the third-order force constant, makes the curve lopsided. Without FC3, vibrations would pass straight through each other and heat would flow without limit. FC3 makes them collide.</p>
+        <p class="formula">E = ½ FC2 u² + ⅙ FC3 u³</p>
+      </div>
+      <canvas style="margin-top:1.5rem" role="img" aria-label="Energy against bond stretch, with an atom rolling in the energy well"></canvas>
+      <div class="controls" style="margin-top:1rem">
+        <label class="slider" for="k2"><b>FC2: spring stiffness</b><input id="k2" type="range" min="40" max="160" value="100"><span class="ends"><span>Soft</span><span>Stiff</span></span></label>
+        <label class="slider" for="k3"><b>FC3: lopsidedness</b><input id="k3" type="range" min="0" max="100" value="45"><span class="ends"><span>None</span><span>Strong</span></span></label>
+      </div>
+      <dl class="meters" id="fc-meters" style="margin-top:1rem"></dl>
+      <p class="readout" id="fc-say" aria-live="polite"></p>
+      <p class="quiet">A one-bond picture. In a real crystal FC2 and FC3 are large tables linking every pair and triple of nearby atoms. The collision bar follows the usual rough rule that scattering grows with (FC3 / FC2)².</p>
     </div>
   </section>
 
@@ -74,18 +93,18 @@
   <div class="wrap">
     <div class="lede">
       <h2>Work with me</h2>
-      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
-      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and first-principles simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials, magnets or generative models for materials.</p>
     </div>
-    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
-    <!-- To add email or Google Scholar later, put one of these inside the list above:
-    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add Google Scholar later, put this inside the list above:
     <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
     -->
   </div>
 </footer>
 
 <script type="module" src="assets/js/chain.js"></script>
+<script type="module" src="assets/js/fc.js"></script>
 <script type="module" src="assets/js/kappa.js"></script>
 </body>
 </html>

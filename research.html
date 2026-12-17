@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Research, Ramm Chevva</title>
-<meta name="claude:search" content="Research page of a materials-science PhD student with four hands-on demos, each in its own color: a toy training loop where dots are scored and the model improves each round, 3D crystals you tap to heat, an animation of four ways to compute atomic forces, and a lattice whose shape and material you change.">
-<meta name="description" content="Generative models, fast predictors and quantum-mechanical checks for finding crystals that conduct heat.">
-<meta name="theme-color" content="#241659">
-<meta property="og:title" content="Research, Ramm Chevva">
-<meta property="og:description" content="Generative models, fast predictors and quantum-mechanical checks for finding crystals that conduct heat.">
+<title>Research, Ram Chevva</title>
+<meta name="claude:search" content="Research page of a materials-science PhD student with six hands-on demos, each in its own color: a reinforcement-learning run with a capped reward over skewed training data, a picker that chooses the top-ranked crystal structure, magnetic moments that lose order when heated and resist a reverse field, crystals you tap to heat, an animation of how FC2 and FC3 force constants are computed, and a lattice plotted against a stiffness limit. Each project has an expandable panel with details.">
+<meta name="description" content="Machine learning and density functional theory for discovering materials: heat conductors, crystal structures, permanent magnets and lattices.">
+<meta name="author" content="Ram Linga Reddy Chevva">
+<meta name="theme-color" content="#5c0613">
+<meta property="og:title" content="Research, Ram Chevva">
+<meta property="og:description" content="Machine learning and density functional theory for discovering materials: heat conductors, crystal structures, permanent magnets and lattices.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,34 +20,94 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead inv tone-violet">
+<header class="masthead inv ">
   <div class="wrap">
-    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ramm Chevva</a><ul><li><a href="research.html" aria-current=page>Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ram Chevva</a><ul><li><a href="research.html" aria-current=page>Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
     <div class="intro">
       <h1>Research</h1>
-      <p>I look for materials that move heat well, and for faster ways to find them. Every project below has a demo you can try.</p>
+      <p>I discover materials with machine learning and density functional theory (DFT). Each project has a demo you can try, and a panel with the details.</p>
     </div>
   </div>
 </header>
 
+<nav class="wrap" aria-label="Projects" style="padding-block:1.25rem"><ul class="jump"><li><a href="#generate">Generating crystals that conduct heat</a></li><li><a href="#structure">Predicting crystal structures</a></li><li><a href="#magnets">Finding new permanent magnets</a></li><li><a href="#carbon-nitrides">Heat flow in carbon nitrides</a></li><li><a href="#force-constants">FC2, FC3 and what they cost</a></li><li><a href="#trusses">Lattices for stiffness and heat</a></li><li><a href="#superconductors">Next: superconductors</a></li></ul></nav>
 <main id="main">
   <section class="section field tone-violet" id="generate">
     <div class="wrap project">
       <div class="lede">
         <h2>Generating crystals that conduct heat</h2>
-        <p>My main project. A generative model proposes new crystals, and a fast predictor scores each one for heat conduction. That score is the reward: the model is nudged toward whatever scored well, so each round it proposes better candidates. This is reinforcement learning.</p>
-        <p>The best candidates then face two slower and more trustworthy checks before anyone believes them.</p>
+        <p>My main project. I adapted MatInvent, a reinforcement-learning framework built on the MatterGen diffusion model, to search for crystals that carry heat well. A predictor scores every crystal the generator proposes, and the generator is rewarded for proposals that score high.</p>
+        <p>The hard part is the data. Of the 3,149 crystals the predictor learned from, only 50 conduct more than 100 W/m·K, and the median is 3.6. So the predictor is least reliable exactly where the search is aimed, and a generator that chases its highest scores ends up chasing its mistakes. Two things keep the search honest: a cap on the reward that I raise step by step, and a KL penalty.</p>
       </div>
       <div class="stagebox inv search">
-        <p class="try">Try it: score a round of proposals, then reward the model and watch the next round improve</p>
-        <fieldset class="seg"><legend class=visually-hidden>Step</legend><label><input type="radio" name="step" value="0" checked><span>1 Generate</span></label><label><input type="radio" name="step" value="1"><span>2 Score</span></label><label><input type="radio" name="step" value="2"><span>3 Simulate</span></label><label><input type="radio" name="step" value="3"><span>4 Verify</span></label></fieldset>
-        <canvas role="img" aria-label="Each dot is a proposed crystal, placed from poor to good predicted heat conduction"></canvas>
-        <div class="axis"><span>Poor heat conductor</span><span>Good heat conductor</span></div>
+        <p class="try">Try it: watch 30 rounds of training, then turn off the cap or the KL penalty and train again</p>
+        <div class="pair">
+          <fieldset class="seg"><legend>Reward cap</legend><label><input type="radio" name="rl-cap" value="on" checked><span>Raised in steps</span></label><label><input type="radio" name="rl-cap" value="off"><span>None</span></label></fieldset>
+          <fieldset class="seg"><legend>KL penalty</legend><label><input type="radio" name="rl-kl" value="on" checked><span>On</span></label><label><input type="radio" name="rl-kl" value="off"><span>Off</span></label></fieldset>
+        </div>
+        <canvas role="img" aria-label="Left: the training data as a bar chart on a log scale, almost all below 50 W/m·K. Right: each round's proposals as a column of dots at their predicted conductivity, with the reward cap as a yellow staircase and the checked values as a white line."></canvas>
+        <ul class="key">
+          <li><i class="dot"></i>Proposal, at its predicted value</li>
+          <li class="capitem"><i class="ring"></i>Above the cap: same reward</li>
+          <li class="capitem"><i class="bar" style="--c:#ffc53a"></i>Reward cap</li>
+          <li><i class="bar" style="--c:#fff"></i>Checked with physics, median</li>
+        </ul>
+        <div class="tally three"><div><b id="rl-cap">200</b><span>Reward cap, W/m·K</span></div><div><b id="rl-pred">–</b><span>Predicted, median</span></div><div><b id="rl-real">–</b><span>Checked, median</span></div></div>
         <p class="readout" aria-live="polite"></p>
-        <div class="row"><button class="btn hot" id="next" type="button">Score them</button><button class="btn line" id="alt" type="button" hidden>Check the best ones</button></div>
-        <div id="rounds-box" hidden><h3>Proposals that score high, by round</h3><ol class="rounds" style="margin-top:.6rem"></ol></div>
-        <p class="quiet">An illustration. Every number in it is made up.</p>
+        <div class="row"><button class="btn hot" id="train" type="button">Train</button><button class="btn line" id="train-again" type="button">Start over</button></div>
+        <p class="quiet">Left: the 3,149 training crystals, counted by conductivity. These counts are real. The training run on the right is an illustration: it behaves the way this section describes, but its numbers are made up.</p>
       </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>The data</h3><p>The predictor is an ALIGNN graph neural network that I retrained on 3,149 crystals with computed thermal conductivity. Their median is 3.6 W/m·K and 96% are below 50. Only 50 are above 100 W/m·K, and the highest is about 1,750.</p></div><div><h3>How the loop works</h3><ul><li>MatterGen, a diffusion model pretrained on known crystals, proposes structures.</li><li>The retrained ALIGNN model predicts each one's thermal conductivity, and that prediction is the reward.</li><li>MatInvent fine-tunes MatterGen toward high reward. It comes with a KL penalty, experience replay and a diversity filter.</li><li>I added a composition-distance penalty to keep the generated chemistry diverse. It measures how close each proposal is to 158 known crystals above 50 W/m·K, using 13 physical features such as atomic mass, electronegativity and covalent radius.</li></ul></div><div><h3>The reward cap and the KL penalty</h3><p>Only a handful of known crystals, diamond among them, conduct more than 1,000 W/m·K, so a new proposal predicted that high is almost always an overestimate. A generator rewarded without limit learns to produce exactly those mistakes.</p><p>So the reward stops rising at a cap. At first the cap is 150 to 200 W/m·K: every proposal predicted above it earns the same reward, however high the prediction. Once the generator reaches the cap reliably, I raise it to 300, then 400 and so on, pushing the model up slowly. MatInvent's rewards already stop at a fixed upper bound; raising that bound step by step is my addition.</p><p>The KL penalty, part of MatInvent, measures how far the fine-tuned model has moved from the original MatterGen and keeps it close, so it doesn't forget what a sensible crystal looks like.</p></div><div><h3>How candidates are checked</h3><ul><li>Stable proposals get a physics simulation: forces from the machine-learned potential NequIP-OAM-L, heat flow from phono3py.</li><li>The strongest go to density functional theory, the slowest and most trusted check.</li></ul></div><div><h3>Next</h3><p>Running it as a closed loop on lab compute: DFT results go back into the predictor and the machine-learned potential, the generator runs again, and the best new candidates are checked.</p><p class="quiet">Tools: MatterGen, MatInvent, ALIGNN, NequIP, phono3py, VASP.</p></div></div></details>
+    </div>
+  </section>
+
+  <section class="section field tone-teal" id="structure">
+    <div class="wrap project side">
+      <div class="lede">
+        <h2>Predicting crystal structures</h2>
+        <p>Given only a chemical formula, crystal structure prediction (CSP) asks how the atoms will arrange themselves. The answer is the arrangement with the lowest energy, hidden among an enormous number of possibilities.</p>
+        <p>Generative models propose many candidate structures for each formula. The right one is often among them without being ranked first. I work on improving the top-1: reinforcement learning on existing generators, and a picker that chooses among their candidates.</p>
+      </div>
+      <div class="stagebox inv csp">
+        <p class="try">Try it: try formulas with each way of choosing the top-1, and compare the two rates</p>
+        <fieldset class="seg"><legend>The top-1 is</legend><label><input type="radio" name="csp-pick" value="first" checked><span>The first sample</span></label><label><input type="radio" name="csp-pick" value="picker"><span>The picker's choice</span></label></fieldset>
+        <canvas role="img" aria-label="A map of energy over possible structures for one formula. Brighter is lower energy. Dots are proposed structures, a dashed ring marks the true structure, and a circle marks the top-1."></canvas>
+        <div class="row"><button class="btn hot" id="propose" type="button">Try a formula</button><button class="btn line" id="propose-10" type="button">Try 10 formulas</button><button class="btn line" id="csp-reset" type="button">Reset counts</button></div>
+        <p class="readout" aria-live="polite"></p>
+        <div class="tally"><div><b id="mr1">–</b><span>Top-1 was right (MR@1)</span></div><div><b id="mr20">–</b><span>Any of the 20 was right (MR@20)</span></div></div>
+        <p class="quiet" id="csp-n" hidden></p>
+        <p class="quiet">Made-up energy maps. The two rates are tuned to look like real ones on MP-20; how much of the gap the picker closes here is illustrative.</p>
+      </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>How it is measured</h3><p>Models are scored by match rate: the share of test formulas for which a proposed structure matches the known one. MR@1 counts only the top-1; MR@20 counts any of 20 proposals. The standard benchmarks are MP-20 and MPTS-52.</p></div><div><h3>The gap</h3><p>On MP-20, my re-implementation of CrystalGRPO gets 65.6% at MR@1 and 76.4% at MR@20. So for about one formula in nine, the model proposes the right structure but doesn't rank it first. That gap is what I'm trying to close.</p></div><div><h3>What I've done</h3><p>CrystalGRPO adds reinforcement learning to a flow-based CSP model, but its code was never released. I re-implemented it from the paper on the OMatG backbone, and it reproduced the published numbers: MR@1 of 65.6% against 64.3% in the paper, and MR@20 of 76.4% against 76.5%.</p><p>In my lab we also tried a picker: a model that learns to recognise the true structure among a generator's candidates and put it first. It can't add structures the generator missed, so it can at best reach MR@20.</p></div><div><h3>Code</h3><div class="links"><a class="btn line" href="https://github.com/Ram-chevva/crystalgrpo-replication"><span class="icon github" aria-hidden="true"></span>CrystalGRPO replication</a></div></div></div></details>
+    </div>
+  </section>
+
+  <section class="section field tone-crimson" id="magnets">
+    <div class="wrap project side">
+      <div class="lede">
+        <h2>Finding new permanent magnets</h2>
+        <p>Permanent magnets drive electric motors and wind turbines. The strongest today, such as Nd₂Fe₁₄B, depend on rare-earth elements. My lab is searching for alternatives, and my part is the DFT pipeline that decides whether a candidate would make a good magnet.</p>
+        <p>Three numbers decide it: how strongly the material is magnetized (Ms), how firmly its magnetization stays pointed one way (K1), and the temperature at which it stops being a magnet, the Curie temperature (Tc).</p>
+      </div>
+      <div class="stagebox inv spins">
+        <p class="try">Try it: heat the magnet past its Curie temperature and cool it again, then push it with a reverse field at each strength of K1</p>
+        <canvas role="img" aria-label="A grid of atoms, each with an arrow for its magnetic moment. Gold atoms point up, blue atoms point down and pale atoms point sideways."></canvas>
+        <ul class="key">
+          <li><i style="--c:#ffc53a"></i>Points up</li>
+          <li><i style="--c:#efe6ea"></i>Sideways</li>
+          <li><i style="--c:#7cc4ff"></i>Points down</li>
+        </ul>
+        <label class="slider" for="temp"><b>Temperature: <span id="temp-value"></span></b><input id="temp" type="range" min="2" max="110" value="20"><span class="ends"><span>Cold</span><span>Hot</span></span></label>
+        <fieldset class="seg"><legend>Anisotropy, K1: how strongly the moments prefer up and down</legend><label><input type="radio" name="aniso" value="0"><span>None</span></label><label><input type="radio" name="aniso" value="1"><span>Weak</span></label><label><input type="radio" name="aniso" value="2" checked><span>Medium</span></label><label><input type="radio" name="aniso" value="3"><span>Strong</span></label></fieldset>
+        <div class="row"><button class="btn hot" id="push" type="button">Push with a reverse field</button></div>
+        <div class="magview">
+          <figure><svg id="compass" viewBox="0 0 120 120" role="img" aria-label="The net magnetization as a needle. The dashed line is the easy axis, up and down."></svg><figcaption>Net magnetization</figcaption></figure>
+          <svg class="plot" id="mt" role="img" aria-label="Magnetization against temperature for this model, with the current temperature marked"></svg>
+        </div>
+        <p class="readout" aria-live="polite"></p>
+        <p class="quiet">A simple spin model, simulated live in your browser. Real magnets are computed from their electrons.</p>
+      </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>What the pipeline computes</h3><ul><li><b>Ms</b>, the saturation magnetization: the magnetization with every moment aligned.</li><li><b>K1</b>, the magnetocrystalline anisotropy: how strongly the moments prefer one crystal direction. It keeps a magnet from flipping.</li><li><b>Tc</b>, the Curie temperature, where order is lost.</li><li><b>(BH)max</b>, the maximum energy product, which combines them into one figure of merit.</li></ul></div><div><h3>How</h3><ul><li>VASP for structure, magnetization and anisotropy.</li><li>The KKR Green's-function method (AkaiKKR, JuKKR) for the exchange couplings between atoms, which give Tc.</li><li>Built on atomate2 with gates: each structure is relaxed and must pass stability and phonon-stability checks before the expensive steps run.</li><li>Designed for rare-earth and rare-earth-free magnets alike.</li></ul></div><div><h3>Checking it</h3><p>Before any new candidate, the pipeline has to reproduce known magnets such as Nd₂Fe₁₄B, SmCo₅ and Sm₂Fe₁₇N₃. The targets are within 10% of experiment for Ms and Tc, and 20 to 30% for K1, the hardest of the three to compute.</p></div><div><h3>Where it is now</h3><p>Magnetization already matches known benchmarks. Anisotropy and Curie temperature are being validated.</p></div></div></details>
     </div>
   </section>
 
@@ -54,65 +115,73 @@
     <div class="wrap project side flip">
       <div class="lede">
         <h2>Heat flow in carbon nitrides</h2>
-        <p>Carbon and nitrogen are light and bond strongly, which is the right recipe for moving heat. They also join up in two very different ways. In sheets, heat runs along the layers and struggles to cross between them. In a framework, it can go in every direction.</p>
-        <p>I screened carbon nitride crystals from open databases with a machine-learned force model, then worked with collaborators to check the strongest with density functional theory. The paper is in preparation.</p>
+        <p>Carbon and nitrogen are light atoms with strong bonds, the recipe for carrying heat. They join up in two very different ways. Layered crystals are anisotropic: heat runs fast along the layers and slowly across them. Isotropic frameworks bond in every direction and spread heat evenly.</p>
+        <p>I screened every carbon nitride in the LeMaT-Bulk database to find which conduct best and in which directions.</p>
       </div>
       <div class="stagebox inv">
-        <p class="try">Try it: tap any atom to heat it, then switch structure and do it again</p>
+        <p class="try">Try it: tap any atom to heat it, then switch structure and compare where the heat goes</p>
         <canvas class="turns" id="nitride" role="img" aria-label="A 3D crystal. Tap an atom to heat it, drag to turn it."></canvas>
         <div class="row">
-          <fieldset class="seg"><legend class=visually-hidden>Structure</legend><label><input type="radio" name="nitride" value="sheets" checked><span>Sheets</span></label><label><input type="radio" name="nitride" value="framework"><span>Framework</span></label></fieldset>
+          <fieldset class="seg"><legend class=visually-hidden>Structure</legend><label><input type="radio" name="nitride" value="sheets" checked><span>Layered</span></label><label><input type="radio" name="nitride" value="framework"><span>Isotropic</span></label></fieldset>
           <button class="btn line" id="nitride-heat" type="button">Heat an atom</button>
         </div>
-        <p class="readout"><b id="nitride-count"></b> <span id="nitride-say" aria-live="polite"></span></p>
+        <dl class="meters" id="spread"></dl>
+        <p class="readout" id="nitride-say" aria-live="polite"></p>
         <p class="quiet">Both structures are simplified. Dashed lines are the weak links between layers.</p>
       </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>The screen</h3><ol class="funnel"><li><b>270</b><i style="--w:100"></i><span>carbon nitrides in LeMaT-Bulk</span></li><li><b>92</b><i style="--w:34"></i><span>dynamically stable</span></li><li><b>43</b><i style="--w:16"></i><span>above 100 W/m·K</span></li><li><b>24</b><i style="--w:9"></i><span>distinct structures, plus one large-cell reference</span></li><li><b>11</b><i style="--w:4"></i><span>checked with DFT</span></li></ol></div><div><h3>How</h3><ul><li>Each structure relaxed with the machine-learned potential NequIP-OAM-L.</li><li>FC2 and FC3 from finite displacements, then thermal conductivity at 300 K from phono3py.</li><li>Anisotropy measured as the ratio of the largest to the smallest conductivity along the crystal's principal directions.</li><li>The strongest checked with DFT by collaborators.</li></ul></div><div class=wide><h3>Where it is now</h3><p>A manuscript is in preparation. The code and data are public.</p><div class="links"><a class="btn line" href="https://github.com/Ram-chevva/cn-ltc-paper"><span class="icon github" aria-hidden="true"></span>Code and data</a></div></div></div></details>
     </div>
   </section>
 
-  <section class="section field tone-orange" id="cost">
+  <section class="section field tone-orange" id="force-constants">
     <div class="wrap project side">
       <div class="lede">
-        <h2>What a heat prediction costs</h2>
-        <p>To predict thermal conductivity, a computer nudges atoms out of place and works out the forces that push back. The routes differ in where those forces come from and in how many nudges they need.</p>
-        <p>Papers usually report how accurate each route is. This project measures what each one costs from start to finish, on a benchmark of 103 compounds.</p>
-        <dl class="facts"><dt>Team</dt><dd>Ramm Chevva (lead), Thrinadh Nimmagadda, Divyashanu Swain</dd><dt>Course</dt><dd>Machine Learning Systems, fall 2026</dd></dl>
+        <h2>FC2, FC3 and what they cost</h2>
+        <p>To compute how well a crystal carries heat, you nudge its atoms and measure the forces that push back. Two sets of numbers come out. FC2 is the stiffness of the springs between atoms; it sets how fast vibrations travel. FC3 is how those springs change when stretched; it makes vibrations collide, and that is what limits the heat flow.</p>
+        <p>FC3 is the expensive part. I built my own DFT pipeline for it, and measured the full cost of four ways to get there on 103 compounds.</p>
       </div>
       <div class="stagebox inv cost">
-        <p class="try">Try it: choose where the forces come from and how the atoms are moved</p>
+        <p class="try">Try it: choose where the forces come from and how the atoms are moved, then watch FC2 and FC3 being collected</p>
         <div class="pair">
-          <fieldset class="seg"><legend>Forces come from</legend><label><input type="radio" name="force" value="dft" checked><span>Quantum mechanics</span></label><label><input type="radio" name="force" value="ml"><span>A trained model</span></label></fieldset>
-          <fieldset class="seg"><legend>Atoms are moved</legend><label><input type="radio" name="move" value="one" checked><span>One at a time</span></label><label><input type="radio" name="move" value="all"><span>All at once</span></label></fieldset>
+          <fieldset class="seg"><legend>Forces come from</legend><label><input type="radio" name="force" value="dft" checked><span>DFT</span></label><label><input type="radio" name="force" value="ml"><span>Machine-learned potential</span></label></fieldset>
+          <fieldset class="seg"><legend>Atoms are moved</legend><label><input type="radio" name="move" value="fd" checked><span>One or two at a time</span></label><label><input type="radio" name="move" value="ols"><span>All at once, then fit</span></label></fieldset>
         </div>
-        <canvas role="img" aria-label="A grid of atoms. Moved atoms are yellow and arrows show the forces being worked out."></canvas>
-        <div class="prog">
-          <div><span>This run</span><span class="bar"><i></i></span></div>
-          <div><span id="run-text">Run 1 of 24</span><span class="bar"><i></i></span></div>
-        </div>
+        <canvas role="img" aria-label="A grid of atoms. Moved atoms are yellow and arrows show the forces being measured."></canvas>
+        <div class="prog" id="prog"></div>
         <p class="readout" aria-live="polite"></p>
         <div class="row"><button class="btn line" id="run-again" type="button">Run it again</button></div>
-        <p class="quiet">A toy with 24 atoms. The speeds are for illustration and are not our measured results.</p>
+        <div class="speed" id="speed"></div>
+        <p class="quiet">The animation is a 16-atom toy. The times below it are measured, for MgO, from start to finish.</p>
       </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>The four routes</h3><ul><li><b>Finite displacement:</b> move one atom at a time for FC2, and pairs of atoms for FC3. Simple and exact, but FC3 needs many runs.</li><li><b>Random displacement with a fit (OLS):</b> move every atom a little at random in a few snapshots, then fit FC2 and FC3 together by least squares, using symfc.</li><li>Either way the forces can come from <b>DFT</b> or from a <b>machine-learned potential</b>, here NequIP-OAM-L.</li></ul></div><div><h3>What I found</h3><ul><li>DFT with OLS matched DFT with finite displacement to 1.1% on average (worst 3.1%), using 4.4 to 8.5 times fewer DFT calls for rock-salt crystals.</li><li>The machine-learned potential was off by 8.1% on average against DFT across 103 compounds, with 75 within 10%. It underestimated 77 of them.</li><li>On MgO the routes ran 8, 38 and about 140 times faster than DFT with finite displacement. The savings don't multiply, because solving for the heat flow and fitting the force constants don't get cheaper with the force source.</li></ul></div><div><h3>My DFT pipeline</h3><p>VASP with phono3py on USC's clusters, checked on silicon, where it matches experiment to about 1%. I use it to verify candidates from the generative project and the carbon nitrides.</p></div><div><h3>Code and report</h3><div class="links"><a class="btn line" href="https://github.com/Ram-chevva/LTC_BTE"><span class="icon github" aria-hidden="true"></span>Code, report and slides</a></div></div></div></details>
     </div>
   </section>
 
   <section class="section field tone-plum" id="trusses">
     <div class="wrap project side flip">
       <div class="lede">
-        <h2>Designing lattices for stiffness and heat</h2>
-        <p>A 3D-printed lattice gets its properties from its shape as much as from its material. Two lattices with the same amount of material can carry heat equally well and still differ a lot in stiffness.</p>
-        <p>I'm building a model that designs truss structures for both goals together.</p>
-        <p><a class="btn line" href="https://github.com/Ram-chevva/trussthermo"><span class="icon github" aria-hidden="true"></span>View the code on GitHub</a></p>
+        <h2>Lattices for stiffness and heat</h2>
+        <p>In a 3D-printed lattice, heat and force travel through the same struts, so stiffness and heat conduction are linked. I showed there is a limit: in any direction, a lattice can't be stiffer, relative to its solid material, than it is conductive.</p>
+        <p>Then I trained models to predict both properties and steered a generative model toward designs at that limit.</p>
       </div>
       <div class="stagebox inv">
-        <p class="try">Try it: switch the shape and change how much material it uses</p>
+        <p class="try">Try it: switch the shape and the direction, and see how close the stiffness gets to the limit</p>
         <canvas class="turns" id="truss" role="img" aria-label="A lattice of struts. Drag to turn it."></canvas>
         <fieldset class="seg"><legend class=visually-hidden>Shape</legend><label><input type="radio" name="lattice" value="octet" checked><span>Octet truss</span></label><label><input type="radio" name="lattice" value="cubic"><span>Simple cubic</span></label></fieldset>
-        <label class="slider" for="amount"><b>Material used: <span id="amount-value"></span></b><input id="amount" type="range" min="20" max="200" value="80"><span class="ends"><span>Less</span><span>More</span></span></label>
-        <dl class="meters" id="truss-meters"></dl>
+        <fieldset class="seg"><legend>Direction</legend><label><input type="radio" name="dir" value="100" checked><span>Along an edge</span></label><label><input type="radio" name="dir" value="110"><span>Face diagonal</span></label><label><input type="radio" name="dir" value="111"><span>Body diagonal</span></label></fieldset>
+        <label class="slider" for="amount"><b>Material used: <span id="amount-value"></span></b><input id="amount" type="range" min="20" max="200" value="90"><span class="ends"><span>Less</span><span>More</span></span></label>
+        <svg class="plot" id="bound" role="img" aria-label="Relative stiffness against relative heat conduction, with the limit as a diagonal line and this lattice as a dot"></svg>
         <p class="readout" id="truss-say" aria-live="polite"></p>
-        <p class="quiet">Percentages compare the lattice with a solid block of the same material. Standard thin-strut estimates, with a Poisson's ratio of 0.3.</p>
+        <p class="quiet">Standard estimates for slender struts that carry load by stretching.</p>
       </div>
+      <details class="more"><summary>Read more about this project</summary><div><div><h3>The limit</h3><p>In every direction, relative stiffness is at most relative conductivity: E/E<sub>s</sub> ≤ κ/k<sub>s</sub>. I proved it for struts that carry load by stretching. With bending included, none of 3.97 million labelled cases broke it, and full 3D simulations of 2,000 lattices agreed.</p></div><div><h3>Predicting and designing</h3><ul><li>A graph neural network on the strut graph predicts conductivity and stiffness of unseen designs with R² of 0.9994 and 0.998.</li><li>Steering a pretrained generative model reached the limit for shear (1.00, against 0.90 for the best of 965,000 existing designs) and separated stiffness from conduction 48-fold across directions.</li></ul></div><div class=wide><h3>Code</h3><p>Built on the design space and generator of Zheng et al. (Nature Communications, 2023).</p><div class="links"><a class="btn line" href="https://github.com/Ram-chevva/trussthermo"><span class="icon github" aria-hidden="true"></span>Code and report</a></div></div></div></details>
+    </div>
+  </section>
+
+  <section class="next inv" id="superconductors">
+    <div class="wrap">
+      <h2>Next: superconductors</h2>
+      <p>I'd like to bring the same generate, predict and verify loop to superconductors: train a predictor on the many known superconductors with low critical temperatures, steer generation step by step toward higher ones, and check the best candidates with DFT.</p>
     </div>
   </section>
 </main>
@@ -121,12 +190,11 @@
   <div class="wrap">
     <div class="lede">
       <h2>Work with me</h2>
-      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
-      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and first-principles simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials, magnets or generative models for materials.</p>
     </div>
-    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
-    <!-- To add email or Google Scholar later, put one of these inside the list above:
-    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add Google Scholar later, put this inside the list above:
     <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
     -->
   </div>
@@ -134,6 +202,8 @@
 
 <script type="module" src="assets/js/figures.js"></script>
 <script type="module" src="assets/js/pipeline.js"></script>
+<script type="module" src="assets/js/csp.js"></script>
+<script type="module" src="assets/js/magnets.js"></script>
 <script type="module" src="assets/js/cost.js"></script>
 </body>
 </html>

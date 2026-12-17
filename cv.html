@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CV, Ramm Chevva</title>
-<meta name="claude:search" content="Curriculum vitae page of a computer science PhD student in computational materials discovery: education, research, teaching and tools, laid out to print cleanly on paper.">
-<meta name="description" content="Education, research, teaching and tools.">
+<title>CV, Ram Chevva</title>
+<meta name="claude:search" content="Curriculum vitae page of a computer science PhD student in computational materials discovery: education, research, manuscripts, work experience, teaching and tools, with a portrait, laid out to print cleanly on paper.">
+<meta name="description" content="Education, research, manuscripts, experience, teaching and tools.">
+<meta name="author" content="Ram Linga Reddy Chevva">
 <meta name="theme-color" content="#5c0613">
-<meta property="og:title" content="CV, Ramm Chevva">
-<meta property="og:description" content="Education, research, teaching and tools.">
+<meta property="og:title" content="CV, Ram Chevva">
+<meta property="og:description" content="Education, research, manuscripts, experience, teaching and tools.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,10 +22,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead inv ">
   <div class="wrap">
-    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ramm Chevva</a><ul><li><a href="research.html">Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html" aria-current=page>CV</a></li></ul></nav>
+    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ram Chevva</a><ul><li><a href="research.html">Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html" aria-current=page>CV</a></li></ul></nav>
     <div class="intro">
-      <h1>Ramm Chevva</h1>
-      <p>PhD student in computer science at the University of South Carolina. I work on computational materials discovery, with a focus on crystals that conduct heat well. I'm looking for an internship for summer 2027.</p>
+      <h1>Ram Linga Reddy Chevva</h1>
+      <p>PhD student in computer science at the University of South Carolina, working on machine learning and density functional theory for finding new materials, and next, superconductors. I'm looking for an internship for summer 2027, from May 18 to August 14.</p>
+      <p class="print-only">rchevva@email.sc.edu. github.com/Ram-chevva. linkedin.com/in/ramchevva. ORCID 0009-0004-4577-1105.</p>
+      <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
     </div>
   </div>
 </header>
@@ -32,30 +35,40 @@
 <main id="main" class="section">
   <div class="wrap cv">
     <section><h2>Education</h2><div class="items">
-      <div><h3>PhD, Computer Science</h3><p>University of South Carolina, in progress. Advisor: Jianjun Hu</p></div>
-      <div><h3>MS, Computer Science</h3><p>University of South Carolina</p></div>
-      <div><h3>Bachelor's degree</h3><p>Institute of Aeronautical Engineering, Hyderabad, India</p></div>
+      <div><h3>PhD, Computer Science</h3><p>University of South Carolina, August 2025 to May 2030 (expected). Advisor: Jianjun Hu</p></div>
+      <div><h3>MS, Computer Science</h3><p>University of South Carolina, August 2022 to May 2024</p></div>
+      <div><h3>BTech, Computer Science</h3><p>Institute of Aeronautical Engineering, Hyderabad, India, 2017 to 2021</p></div>
     </div></section>
     <section><h2>Research</h2><div class="items">
-      <div><h3>Generative design of heat-conducting crystals</h3><p>Reinforcement learning on a crystal generator, with a neural-network reward and density functional theory checks.</p></div>
-      <div><h3>Carbon nitride heat conductors</h3><p>Screening with machine-learned forces and phonon transport calculations. First-author paper in preparation.</p></div>
-      <div><h3>End-to-end cost of thermal conductivity prediction</h3><p>Led a three-person project comparing density functional theory with machine-learned forces.</p></div>
-      <div><h3>Thermo-mechanical truss metamaterials</h3><p>Design of 3D lattices for stiffness and thermal conductivity together. <a href="https://github.com/Ram-chevva/trussthermo">Code</a></p></div>
+      <div><h3>Generating crystals that conduct heat</h3><p>Adapted the MatInvent reinforcement-learning framework, built on MatterGen, to target thermal conductivity: a retrained ALIGNN model as the reward, a capped reward raised in steps, and a composition-distance penalty to keep the chemistry diverse. Candidates checked with NequIP-OAM and phono3py.</p></div>
+      <div><h3>Crystal structure prediction</h3><p>Improving the top-1 match rate: an independent re-implementation of CrystalGRPO that reproduces its published match rates, and a picker that chooses among a generator's candidates. <a href="https://github.com/Ram-chevva/crystalgrpo-replication">Code</a></p></div>
+      <div><h3>DFT pipeline for permanent magnets</h3><p>Gated VASP and atomate2 workflow: relaxation, stability and phonon checks, then Ms, K1, and Tc from KKR exchange couplings. Magnetization matches known benchmarks; anisotropy and Tc are being validated.</p></div>
+      <div><h3>Thermal conductivity of carbon nitrides</h3><p>Screened 270 structures with NequIP-OAM-L and phono3py down to 25 distinct polymorphs, and chose candidates for DFT by collaborators. <a href="https://github.com/Ram-chevva/cn-ltc-paper">Code and data</a></p></div>
     </div></section>
-    <section><h2>Papers</h2><div class="items">
-      <p>I publish as Ram Linga Reddy Chevva. Papers will be listed here as they come out, and on my <a href="https://orcid.org/0009-0004-4577-1105">ORCID page</a>.</p>
+    <section><h2>Course projects</h2><div class="items">
+      <div><h3>End-to-end cost of thermal conductivity prediction, ML Systems, Fall 2026</h3><p>DFT against machine-learned forces, finite displacement against least-squares fitting, on 103 compounds. <a href="https://github.com/Ram-chevva/LTC_BTE">Code and report</a></p></div>
+      <div><h3>Truss metamaterials for stiffness and heat, Machine Learning, Fall 2026</h3><p>A stiffness and conductivity limit for lattices, graph-network surrogates, and a pretrained generative model steered with physics-based rewards. <a href="https://github.com/Ram-chevva/trussthermo">Code</a></p></div>
+    </div></section>
+    <section><h2>Manuscripts</h2><div class="items">
+      <div><p>R.&nbsp;L.&nbsp;R.&nbsp;Chevva et al. Lattice thermal conductivity of bulk carbon nitrides. In preparation.</p></div>
+      <div><p>D.&nbsp;Das&nbsp;Gupta, R.&nbsp;L.&nbsp;R.&nbsp;Chevva et al. Inverse design of crystalline materials via joint multi-property training. Under review.</p></div>
+    </div></section>
+    <section><h2>Experience</h2><div class="items">
+      <div><h3>Junior network engineer, Reliant Technologies</h3><p>Charlotte, North Carolina, June 2024 to July 2025. Network monitoring, and Cisco router and switch configuration.</p></div>
+      <div><h3>Java developer, Vision Infotech</h3><p>Hyderabad, India, May 2020 to July 2022. Full-stack web applications in Java, Spring and React, deployed on AWS, with CI/CD pipelines in Jenkins.</p></div>
     </div></section>
     <section><h2>Teaching</h2><div class="items">
-      <div><h3>Teaching assistant, University of South Carolina</h3>
-        <ul class="plain" style="margin-top:.6rem"><li>CSCE 101, lab sections</li><li>CSCE 546, mobile app development</li><li>CSCE 552, 3D game development</li><li>CSCE 567, data visualization</li></ul></div>
+      <div><h3>Teaching assistant, University of South Carolina, Fall 2025 to present</h3>
+        <ul class="plain" style="margin-top:.6rem"><li>CSCE 101, lab instructor for Python lab sections</li><li>CSCE 546, mobile app development</li><li>CSCE 552, 3D game development</li><li>CSCE 567, data visualization</li></ul></div>
+      <div><h3>Lab monitor and grader, University of South Carolina, Spring 2024</h3><p>CSCE 101 and 102</p></div>
     </div></section>
     <section><h2>Service</h2><div class="items">
-      <div><h3>AI4Science Summer Camp outreach, 2026</h3><p>Contacted high school principals across South Carolina to bring students to a free, NSF-funded camp at the university.</p></div>
+      <div><h3>Outreach coordinator, AI4Science Summer Camp, July 2026</h3><p>Recruited students for a two-week, NSF-funded camp by contacting high school principals across South Carolina.</p></div>
     </div></section>
     <section><h2>Tools</h2><div class="items"><dl class="facts">
-      <dt>Machine learning</dt><dd>MatterGen, MatInvent, ALIGNN, NequIP</dd>
-      <dt>Simulation</dt><dd>VASP, phono3py, atomate2</dd>
-      <dt>Computing</dt><dd>Python, Slurm clusters, Git, LaTeX</dd></dl></div></section>
+      <dt>Machine learning</dt><dd>PyTorch, MatterGen, MatInvent, ALIGNN, NequIP, MACE, OMatG, DiffCSP++</dd>
+      <dt>Simulation</dt><dd>VASP, phono3py, symfc, AkaiKKR, JuKKR, atomate2, pymatgen</dd>
+      <dt>Computing</dt><dd>Python, Java, Bash, Slurm clusters, Git, Docker, AWS, LaTeX</dd></dl></div></section>
   </div>
 </main>
 
@@ -63,12 +76,11 @@
   <div class="wrap">
     <div class="lede">
       <h2>Work with me</h2>
-      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
-      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and first-principles simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials, magnets or generative models for materials.</p>
     </div>
-    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
-    <!-- To add email or Google Scholar later, put one of these inside the list above:
-    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <ul class="social"><li><a href="mailto:rchevva@email.sc.edu" title="Email rchevva@email.sc.edu"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email rchevva@email.sc.edu</span></a></li><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add Google Scholar later, put this inside the list above:
     <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
     -->
   </div>
