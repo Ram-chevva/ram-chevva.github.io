@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramm Chevva</title>
+<meta name="claude:search" content="Personal website of a PhD student in computational materials science. The home page opens on a live 3D crystal that visitors tap to heat and drag to turn, followed by a hands-on model of atomic vibrations and four colored tiles for his research areas. Also called a portfolio or academic homepage.">
+<meta name="description" content="PhD student at the University of South Carolina using machine learning and simulation to find crystals that carry heat well.">
+<meta name="theme-color" content="#5c0613">
+<meta property="og:title" content="Ramm Chevva">
+<meta property="og:description" content="PhD student at the University of South Carolina using machine learning and simulation to find crystals that carry heat well.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero inv">
+  <canvas aria-label="A model crystal. Tap an atom to heat it, drag to turn it." role="img"></canvas>
+  <div class="wrap"><nav class="top" aria-label="Main"><ul><li><a href="research.html">Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav></div>
+  <div class="wrap hero-grid">
+    <div class="say">
+      <h1>Ramm Chevva</h1>
+      <p>I use machine learning and quantum-mechanical simulation to find crystals that carry heat well.</p>
+      <p class="where">PhD student in computer science at the University of South Carolina, in Jianjun Hu's lab. I'm looking for an internship for summer 2027.</p>
+      <div class="acts"><a class="btn hot" href="research.html">See my research</a><ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul></div>
+    </div>
+    <div class="stage"></div>
+    <div class="dial">
+      <output aria-live="polite"></output>
+      <div class="row">
+        <fieldset class="seg"><legend class=visually-hidden>Material</legend><label><input type="radio" name="material" value="diamond" checked><span>Diamond</span></label><label><input type="radio" name="material" value="silicon"><span>Silicon</span></label><label><input type="radio" name="material" value="germanium"><span>Germanium</span></label></fieldset>
+        <button class="btn line heat-it" type="button">Heat an atom</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap split">
+      <div class="lede">
+        <h2>The same structure can carry heat thirty times better</h2>
+        <p>Diamond, silicon and germanium arrange their atoms in the same way. What differs is how heavy the atoms are and how stiff the bonds between them are. Tap the crystal above in each setting and you can watch the difference.</p>
+        <p>Chips, lasers and power electronics are limited by how fast heat can leave them, so better heat conductors matter. Most possible crystals have never been made or even simulated. I build models that propose new ones, predict how heat moves through them, and check the best with quantum-mechanical calculations.</p>
+      </div>
+      <div>
+        <dl class="bars">
+          <div style="--w:100;--c:#d96a0a"><dt>Diamond</dt><dd>about 2,000</dd><i></i></div>
+          <div style="--w:65;--c:#cf3f2b"><dt>Boron arsenide</dt><dd>1,300</dd><i></i></div>
+          <div style="--w:8.3;--c:#a8318a"><dt>Silicon</dt><dd>166</dd><i></i></div>
+          <div style="--w:3.25;--c:#5f4fc4"><dt>Germanium</dt><dd>65</dd><i></i></div>
+        </dl>
+        <p class="quiet">Thermal conductivity near room temperature, in W/m·K. <a href="lab.html#conductors">Compare 32 crystals and see the sources</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field tone-blue">
+    <div class="wrap">
+      <div class="lede">
+        <h2>Heat in a crystal is atoms vibrating together</h2>
+        <p>Physicists call these shared vibrations phonons. Drag the sliders to change one.</p>
+      </div>
+      <div style="margin-top:2rem" data-chain="compact" class="chain"></div>
+      <p style="margin-top:1.5rem"><a class="btn line" href="lab.html">Open the phonon lab</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="lede">
+        <h2>What I'm working on</h2>
+        <p>Each project has a small demo you can try.</p>
+      </div>
+      <ul class="tiles">
+        <li><a class="tone-violet" href="research.html#generate"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".5"><circle cx="12" cy="82" r="5.5"/><circle cx="26" cy="82" r="5.5"/><circle cx="26" cy="68" r="5.5"/><circle cx="40" cy="82" r="5.5"/><circle cx="40" cy="68" r="5.5"/><circle cx="40" cy="54" r="5.5"/><circle cx="54" cy="82" r="5.5"/><circle cx="54" cy="68" r="5.5"/></g><g fill="#ffc53a"><circle cx="68" cy="82" r="5.5"/><circle cx="68" cy="68" r="5.5"/><circle cx="82" cy="82" r="5.5"/><circle cx="76" cy="30" r="11"/></g></svg><h3>Generating crystals that conduct heat</h3><p>A generative model learns, round by round, to propose crystals that carry heat well.</p><span class="go">Run a training round</span></a></li>
+        <li><a class="tone-blue" href="research.html#carbon-nitrides"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".55"><path d="M8 28l16-9 16 9 16-9 16 9 16-9"/><path d="M8 54l16-9 16 9 16-9 16 9 16-9"/><path d="M8 80l16-9 16 9 16-9 16 9 16-9"/></g><g fill="#ffc53a"><circle cx="24" cy="45" r="6.5"/><circle cx="40" cy="54" r="6.5"/><circle cx="56" cy="45" r="6.5"/></g><circle cx="72" cy="54" r="5" fill="#ff8a1f"/><circle cx="8" cy="54" r="5" fill="#ff8a1f"/></svg><h3>Heat flow in carbon nitrides</h3><p>Why some carbon and nitrogen crystals move heat in every direction and others only along their layers.</p><span class="go">Heat an atom</span></a></li>
+        <li><a class="tone-orange" href="research.html#cost"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="#fff" opacity=".55"><circle cx="16" cy="16" r="6"/><circle cx="48" cy="16" r="6"/><circle cx="80" cy="16" r="6"/><circle cx="16" cy="48" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="16" cy="80" r="6"/><circle cx="48" cy="80" r="6"/><circle cx="80" cy="80" r="6"/></g><circle cx="57" cy="41" r="8" fill="#ffc53a"/><path d="M48 48l-13 10m0 0l2-9m-2 9l9-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>What a heat prediction costs</h3><p>Four ways to compute thermal conductivity, and what each one asks of a computer.</p><span class="go">Watch them run</span></a></li>
+        <li><a class="tone-plum" href="research.html#trusses"><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" opacity=".6"><path d="M12 30h52v52H12zM32 14h52v52H32zM12 30l20-16M64 30l20-16M64 82l20-16M12 82l20-16"/></g><g fill="none" stroke="#ffc53a" stroke-width="3.5" stroke-linecap="round"><path d="M12 30l52 52M64 30L12 82M64 30l20 36M64 82l20-68"/></g></svg><h3>Designing lattices for stiffness and heat</h3><p>How the shape of a 3D-printed lattice decides its stiffness and its heat flow.</p><span class="go">Change the shape</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot inv">
+  <div class="wrap">
+    <div class="lede">
+      <h2>Work with me</h2>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+    </div>
+    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add email or Google Scholar later, put one of these inside the list above:
+    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
+    -->
+  </div>
+</footer>
+
+<script type="module" src="assets/js/crystal.js"></script>
+<script type="module" src="assets/js/chain.js"></script>
+</body>
+</html>

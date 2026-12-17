@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research, Ramm Chevva</title>
+<meta name="claude:search" content="Research page of a materials-science PhD student with four hands-on demos, each in its own color: a toy training loop where dots are scored and the model improves each round, 3D crystals you tap to heat, an animation of four ways to compute atomic forces, and a lattice whose shape and material you change.">
+<meta name="description" content="Generative models, fast predictors and quantum-mechanical checks for finding crystals that conduct heat.">
+<meta name="theme-color" content="#241659">
+<meta property="og:title" content="Research, Ramm Chevva">
+<meta property="og:description" content="Generative models, fast predictors and quantum-mechanical checks for finding crystals that conduct heat.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead inv tone-violet">
+  <div class="wrap">
+    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ramm Chevva</a><ul><li><a href="research.html" aria-current=page>Research</a></li><li><a href="lab.html">Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+    <div class="intro">
+      <h1>Research</h1>
+      <p>I look for materials that move heat well, and for faster ways to find them. Every project below has a demo you can try.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section field tone-violet" id="generate">
+    <div class="wrap project">
+      <div class="lede">
+        <h2>Generating crystals that conduct heat</h2>
+        <p>My main project. A generative model proposes new crystals, and a fast predictor scores each one for heat conduction. That score is the reward: the model is nudged toward whatever scored well, so each round it proposes better candidates. This is reinforcement learning.</p>
+        <p>The best candidates then face two slower and more trustworthy checks before anyone believes them.</p>
+      </div>
+      <div class="stagebox inv search">
+        <p class="try">Try it: score a round of proposals, then reward the model and watch the next round improve</p>
+        <fieldset class="seg"><legend class=visually-hidden>Step</legend><label><input type="radio" name="step" value="0" checked><span>1 Generate</span></label><label><input type="radio" name="step" value="1"><span>2 Score</span></label><label><input type="radio" name="step" value="2"><span>3 Simulate</span></label><label><input type="radio" name="step" value="3"><span>4 Verify</span></label></fieldset>
+        <canvas role="img" aria-label="Each dot is a proposed crystal, placed from poor to good predicted heat conduction"></canvas>
+        <div class="axis"><span>Poor heat conductor</span><span>Good heat conductor</span></div>
+        <p class="readout" aria-live="polite"></p>
+        <div class="row"><button class="btn hot" id="next" type="button">Score them</button><button class="btn line" id="alt" type="button" hidden>Check the best ones</button></div>
+        <div id="rounds-box" hidden><h3>Proposals that score high, by round</h3><ol class="rounds" style="margin-top:.6rem"></ol></div>
+        <p class="quiet">An illustration. Every number in it is made up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field tone-blue" id="carbon-nitrides">
+    <div class="wrap project side flip">
+      <div class="lede">
+        <h2>Heat flow in carbon nitrides</h2>
+        <p>Carbon and nitrogen are light and bond strongly, which is the right recipe for moving heat. They also join up in two very different ways. In sheets, heat runs along the layers and struggles to cross between them. In a framework, it can go in every direction.</p>
+        <p>I screened carbon nitride crystals from open databases with a machine-learned force model, then worked with collaborators to check the strongest with density functional theory. The paper is in preparation.</p>
+      </div>
+      <div class="stagebox inv">
+        <p class="try">Try it: tap any atom to heat it, then switch structure and do it again</p>
+        <canvas class="turns" id="nitride" role="img" aria-label="A 3D crystal. Tap an atom to heat it, drag to turn it."></canvas>
+        <div class="row">
+          <fieldset class="seg"><legend class=visually-hidden>Structure</legend><label><input type="radio" name="nitride" value="sheets" checked><span>Sheets</span></label><label><input type="radio" name="nitride" value="framework"><span>Framework</span></label></fieldset>
+          <button class="btn line" id="nitride-heat" type="button">Heat an atom</button>
+        </div>
+        <p class="readout"><b id="nitride-count"></b> <span id="nitride-say" aria-live="polite"></span></p>
+        <p class="quiet">Both structures are simplified. Dashed lines are the weak links between layers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field tone-orange" id="cost">
+    <div class="wrap project side">
+      <div class="lede">
+        <h2>What a heat prediction costs</h2>
+        <p>To predict thermal conductivity, a computer nudges atoms out of place and works out the forces that push back. The routes differ in where those forces come from and in how many nudges they need.</p>
+        <p>Papers usually report how accurate each route is. This project measures what each one costs from start to finish, on a benchmark of 103 compounds.</p>
+        <dl class="facts"><dt>Team</dt><dd>Ramm Chevva (lead), Thrinadh Nimmagadda, Divyashanu Swain</dd><dt>Course</dt><dd>Machine Learning Systems, fall 2026</dd></dl>
+      </div>
+      <div class="stagebox inv cost">
+        <p class="try">Try it: choose where the forces come from and how the atoms are moved</p>
+        <div class="pair">
+          <fieldset class="seg"><legend>Forces come from</legend><label><input type="radio" name="force" value="dft" checked><span>Quantum mechanics</span></label><label><input type="radio" name="force" value="ml"><span>A trained model</span></label></fieldset>
+          <fieldset class="seg"><legend>Atoms are moved</legend><label><input type="radio" name="move" value="one" checked><span>One at a time</span></label><label><input type="radio" name="move" value="all"><span>All at once</span></label></fieldset>
+        </div>
+        <canvas role="img" aria-label="A grid of atoms. Moved atoms are yellow and arrows show the forces being worked out."></canvas>
+        <div class="prog">
+          <div><span>This run</span><span class="bar"><i></i></span></div>
+          <div><span id="run-text">Run 1 of 24</span><span class="bar"><i></i></span></div>
+        </div>
+        <p class="readout" aria-live="polite"></p>
+        <div class="row"><button class="btn line" id="run-again" type="button">Run it again</button></div>
+        <p class="quiet">A toy with 24 atoms. The speeds are for illustration and are not our measured results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section field tone-plum" id="trusses">
+    <div class="wrap project side flip">
+      <div class="lede">
+        <h2>Designing lattices for stiffness and heat</h2>
+        <p>A 3D-printed lattice gets its properties from its shape as much as from its material. Two lattices with the same amount of material can carry heat equally well and still differ a lot in stiffness.</p>
+        <p>I'm building a model that designs truss structures for both goals together.</p>
+        <p><a class="btn line" href="https://github.com/Ram-chevva/trussthermo"><span class="icon github" aria-hidden="true"></span>View the code on GitHub</a></p>
+      </div>
+      <div class="stagebox inv">
+        <p class="try">Try it: switch the shape and change how much material it uses</p>
+        <canvas class="turns" id="truss" role="img" aria-label="A lattice of struts. Drag to turn it."></canvas>
+        <fieldset class="seg"><legend class=visually-hidden>Shape</legend><label><input type="radio" name="lattice" value="octet" checked><span>Octet truss</span></label><label><input type="radio" name="lattice" value="cubic"><span>Simple cubic</span></label></fieldset>
+        <label class="slider" for="amount"><b>Material used: <span id="amount-value"></span></b><input id="amount" type="range" min="20" max="200" value="80"><span class="ends"><span>Less</span><span>More</span></span></label>
+        <dl class="meters" id="truss-meters"></dl>
+        <p class="readout" id="truss-say" aria-live="polite"></p>
+        <p class="quiet">Percentages compare the lattice with a solid block of the same material. Standard thin-strut estimates, with a Poisson's ratio of 0.3.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot inv">
+  <div class="wrap">
+    <div class="lede">
+      <h2>Work with me</h2>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+    </div>
+    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add email or Google Scholar later, put one of these inside the list above:
+    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
+    -->
+  </div>
+</footer>
+
+<script type="module" src="assets/js/figures.js"></script>
+<script type="module" src="assets/js/pipeline.js"></script>
+<script type="module" src="assets/js/cost.js"></script>
+</body>
+</html>

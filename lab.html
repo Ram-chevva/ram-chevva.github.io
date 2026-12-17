@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phonon lab, Ramm Chevva</title>
+<meta name="claude:search" content="Interactive physics page about phonons and heat in crystals. Sliders change a vibrating chain of two kinds of atoms beside its dispersion curve, and a chart compares the thermal conductivity of 32 real crystals by atomic mass or Debye temperature.">
+<meta name="description" content="Two hands-on figures about how heat moves through crystals.">
+<meta name="theme-color" content="#0a3550">
+<meta property="og:title" content="Phonon lab, Ramm Chevva">
+<meta property="og:description" content="Two hands-on figures about how heat moves through crystals.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ram-chevva.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead inv tone-blue">
+  <div class="wrap">
+    <nav class="top" aria-label="Main"><a class="name" href="index.html">Ramm Chevva</a><ul><li><a href="research.html">Research</a></li><li><a href="lab.html" aria-current=page>Phonon lab</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+    <div class="intro">
+      <h1>Phonon lab</h1>
+      <p>Two things to play with, to see why some crystals move heat so much better than others.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section field tone-blue">
+    <div class="wrap">
+      <div class="lede">
+        <h2>Make a wave travel through a chain of atoms</h2>
+        <p>This is the simplest model of a vibrating crystal: light and heavy atoms in a row, joined by springs. Change the wavelength and watch how fast the energy moves. You can also drag the dot along the curves.</p>
+      </div>
+      <div style="margin-top:2rem" data-chain="full" class="chain"></div>
+    </div>
+  </section>
+
+  <section class="section" id="conductors">
+    <div class="wrap kappa">
+      <div class="lede">
+        <h2>Light atoms and stiff bonds carry the most heat</h2>
+        <p>Each point is a real crystal. Select one to read its value. Atomic mass explains part of the pattern. Switch to Debye temperature, which measures how fast a crystal's atoms can vibrate, and the points line up more closely.</p>
+      </div>
+      <div class="controls">
+        <fieldset class="seg"><legend>Compare by</legend>
+          <label><input type="radio" name="axis" value="mass" checked><span>Atomic mass</span></label>
+          <label><input type="radio" name="axis" value="debye"><span>Debye temperature</span></label></fieldset>
+        <fieldset class="checks"><legend>Crystal structure</legend>
+          <label style="--c:var(--s1)"><input type="checkbox" value="0" checked>Diamond type (circles)</label>
+          <label style="--c:var(--s2)"><input type="checkbox" value="1" checked>Wurtzite type (triangles)</label>
+          <label style="--c:var(--s3)"><input type="checkbox" value="2" checked>Rock-salt type (squares)</label></fieldset>
+      </div>
+      <div class="read" aria-live="polite"></div>
+      <svg tabindex="0" role="group" aria-label="Thermal conductivity of 32 crystals. Use the arrow keys to move between them, or open the table below."></svg>
+      <div>
+        <details><summary>All values in a table</summary><div>
+          <p class="quiet">Mass is the average atomic mass in u. Debye is the Debye temperature in K.</p>
+          <table><thead><tr><th>Crystal</th><th>Type</th><th class="n">W/m·K</th><th class="n">Mass</th><th class="n">Debye</th></tr></thead><tbody id="kappa-table"></tbody></table></div></details>
+        <details><summary>Sources</summary><div>
+          <p>Experimental values near 300 K. Most conductivities and all Debye temperatures are from the compilation in Toher et al., <a href="https://doi.org/10.1103/PhysRevB.90.174107">Physical Review B 90, 174107 (2014)</a>.</p>
+          <p>Boron arsenide is from Kang et al., <a href="https://doi.org/10.1126/science.aat5522">Science 361, 575 (2018)</a>. It has no Debye temperature here, so it only appears in the mass view.</p>
+          <p>That compilation lists 3,000 W/m·K for diamond. I use the more common figure of about 2,000, as quoted in MRS Bulletin 43, 727 (2018).</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot inv">
+  <div class="wrap">
+    <div class="lede">
+      <h2>Work with me</h2>
+      <p>I'm looking for an internship for summer 2027. I'd like to apply machine learning for materials and atomistic simulation to real industrial or national-lab problems.</p>
+      <p>I'm also glad to hear from anyone working on thermal materials or generative models.</p>
+    </div>
+    <ul class="social"><li><a href="https://github.com/Ram-chevva" title="GitHub"><span class="icon github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li><li><a href="https://www.linkedin.com/in/ramchevva/" title="LinkedIn"><span class="icon linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li><li><a href="https://orcid.org/0009-0004-4577-1105" title="ORCID"><span class="icon orcid" aria-hidden="true"></span><span class="visually-hidden">ORCID</span></a></li></ul>
+    <!-- To add email or Google Scholar later, put one of these inside the list above:
+    <li><a href="mailto:you@example.com" title="Email"><span class="icon email" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    <li><a href="https://scholar.google.com/citations?user=your-id" title="Google Scholar"><span class="icon scholar" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>
+    -->
+  </div>
+</footer>
+
+<script type="module" src="assets/js/chain.js"></script>
+<script type="module" src="assets/js/kappa.js"></script>
+</body>
+</html>
